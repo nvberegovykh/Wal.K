@@ -1,75 +1,48 @@
 <div align="center">
+<img src="assets/walk-mark.svg" width="120" alt="Wal.K mark">
 
-<img src="assets/walk-mark.svg" width="132" alt="Wal.K mark">
+# Wal.K — LIBER FOOTWEAR LAB
 
-# WAL.K
+**Parametric · Printable · Wearable**  
+Open footwear system for everyday, skate and urban use
 
-### Soft forms. Hard streets. Your fit, your form.
-
-**An open footwear design experiment by LIBER Creative**
-
-<img src="assets/walk-hero.svg" width="100%" alt="Wal.K concept hero">
+<img src="assets/walk-hero.svg" width="100%" alt="Wal.K product design hero">
 
 </div>
+
+Wal.K is an open modular footwear experiment by LIBER. It explores customizable sneaker silhouettes, skate-inspired proportions, soft sculptural forms, and a signature triple ornament.
 
 ---
 
 ## Four initial Wal.K prefabs
 
-<table><tr>
-<td align="center"><img src="assets/prefab-chatgpt-low-lace.svg" width="100%"><b>ChatGPT Low Lace</b><br/>Low collar · conventional lacing</td>
-<td align="center"><img src="assets/prefab-chatgpt-high-lace.svg" width="100%"><b>ChatGPT High Lace</b><br/>High collar · conventional lacing</td>
-</tr><tr>
-<td align="center"><img src="assets/prefab-niki-low-stretch.svg" width="100%"><b>Niki Low Stretch</b><br/>Low collar · elastic bridge</td>
-<td align="center"><img src="assets/prefab-niki-high-stretch.svg" width="100%"><b>Niki High Stretch</b><br/>High collar · elastic bridge</td>
-</tr></table>
+<table><tr><td width="50%"><img src="assets/prefab-chatgpt-low-lace.svg" width="100%"><h3>P1 — ChatGPT Low Lace</h3><p>Low collar · Conventional lacing</p></td><td width="50%"><img src="assets/prefab-chatgpt-high-lace.svg" width="100%"><h3>P2 — ChatGPT High Lace</h3><p>High collar · Conventional lacing</p></td></tr><tr><td width="50%"><img src="assets/prefab-niki-low-stretch.svg" width="100%"><h3>P3 — Niki Low Stretch</h3><p>Low collar · Elastic bridge</p></td><td width="50%"><img src="assets/prefab-niki-high-stretch.svg" width="100%"><h3>P4 — Niki High Stretch</h3><p>High collar · Elastic bridge</p></td></tr></table>
 
-## Design language
+*Visual concept illustrations—not finished production models or photo-real renders.*
 
-Wal.K starts from the hand sketch: a low, grounded platform, flowing upper, bubbly volume, and a signature three-part ornament. Four initial families explore two collar heights and two closure approaches.
+## Design System
+<img src="assets/design-system-exploded.svg" width="100%" alt="Exploded Wal.K footwear system">
+Upper · structural shell/reinforcement · midsole lattice · outsole/grip study. Modular interfaces are a research target and not validated for skating or wear.
 
-## Perforation & material study
+## Perforation Library
+<img src="assets/perforation-library.svg" width="100%" alt="Six perforation patterns">
+A1 Micro · A2 Gradient · A3 Hex · B1 Cellular · B2 Organic · B3 Lattice. CAD controls: perforation toggle, diameter, pitch, and future zone controls. Patterns require material-specific strength, fatigue, cleanability, snag, tear, and vendor-rule validation.
 
-<img src="assets/perforation-material-study.svg" width="100%" alt="Wal.K perforation material study">
+## Material Matrix
+<img src="assets/material-matrix.svg" width="100%" alt="Materials research matrix">
+TPU (FDM/SLS) flexible upper · PA12 (SLS/MJF) durable shell · elastic resin detail studies · silicone systems cushioning research · glass/carbon-filled reinforcement studies. Craftcloud's current quote listings must be checked for each geometry and process; listings do not establish wearable suitability.
 
-The CAD starter includes toggleable perforation and adjustable diameter/pitch. Material/process-specific hole sizes, fatigue behavior, wall thickness, cleaning, snag and tear risks need coupon testing and supplier design-rule review.
+## Wal.K Creator
+<img src="assets/creator-preview.svg" width="100%" alt="Creator app mockup">
+Configure prefab → sizing reference → perforation → material profile → CAD generation → STL export. Current starter uses Python + OpenSCAD. Run `python app/walk_creator.py` or use the Windows launcher. STEP/3MF and slicer-specific profiles remain roadmap items.
 
-## Creator
+## Get started
+```bash
+python -m walk_creator
+```
+See [CAD](cad/), [Creator](app/), and [materials research](docs/MATERIALS_AND_TESTING.md).
 
-Configure a prefab and foot reference dimensions in the Python desktop app, generate the parametric OpenSCAD concept, then export STL. Material/process and slicing settings remain separate.
+## Research boundaries
+No fit, traction, flex-fatigue, impact, moisture, skin-contact, or chemical-safety validation is claimed. Encapsulation does not prove detoxification; residuals, leaching, emissions, and degradation require independent assessment.
 
-- **Requirements:** Python 3.10+ and OpenSCAD
-- **Windows:** launch `launch_wal_k.bat`
-- **Manual:** `python app/walk_creator.py`
-
-## Material research
-
-| Part | Candidate families |
-|---|---|
-| Flexible upper | TPU / TPE / flexible TPU |
-| Sole concept | TPU; PA12 for rigid shape studies |
-| Reinforcement study | Glass/carbon-filled nylon; composites |
-| Cushion / soft insert | Elastic resins, silicone systems, elastomeric polyurethane |
-| Ornament | Fine resin or polymer accent |
-
-Craftcloud's live listing and supplier rules must be checked for each quote. Material menu availability is not wearable safety or performance validation.
-
-## Research safety
-
-The repository may document high-level hazardous-material chemistry, emissions, lifecycle and analytical verification. It does not provide toxic gas production recipes or hazardous feedstock-to-wearable conversion procedures. Encapsulation is not proof of detoxification: residuals, leaching, emissions and degradation must be independently assessed.
-
-## Roadmap
-
-- [x] Visual identity and four prefab directions
-- [x] Desktop Creator scaffold
-- [x] Parametric concept shell
-- [x] Perforation parameters
-- [x] Materials matrix
-- [ ] Fit/last reference workflow
-- [ ] Material-specific perforation presets
-- [ ] Upper/sole modular interfaces
-- [ ] STL / STEP / 3MF exporter research
-- [ ] Coupon tests: flex, fatigue, abrasion, traction, moisture and bonding
-
-MIT License · Open design research · LIBER Creative
-
+**MIT License · Open design research · LIBER Creative**
