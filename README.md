@@ -71,6 +71,16 @@ python3 app/walk_creator.py
 
 The creator exports concept geometry to STL through OpenSCAD. Printer-specific slicing remains a separate step.
 
+## Perforation & material-aware design
+
+<div align="center">
+<img src="assets/perforation-material-study.svg" width="100%" alt="Wal.K perforation material study illustration">
+</div>
+
+The parametric concept shell now includes a toggleable perforation grid and editable hole diameter/pitch. The pattern is only a visual starting point: different manufacturing processes and flexible/rigid materials need different hole sizes, spacing, edge distances, and fatigue testing. A porous pattern can weaken flex zones or create snag, tear, moisture and cleaning issues.
+
+See the material/process matrix in [materials & test plan](docs/MATERIALS_AND_TESTING.md).
+
 ## Materials
 
 Wal.K separates material functions rather than assuming one magic blend:
