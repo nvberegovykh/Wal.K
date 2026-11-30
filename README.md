@@ -1,48 +1,35 @@
 <div align="center">
-<img src="assets/walk-mark.svg" width="120" alt="Wal.K mark">
 
 # Wal.K — LIBER FOOTWEAR LAB
 
-**Parametric · Printable · Wearable**  
-Open footwear system for everyday, skate and urban use
+**Parametric · Printable · Wearable**
 
-<img src="assets/walk-hero.svg" width="100%" alt="Wal.K product design hero">
+<a href="https://nvberegovykh.github.io/Wal.K/"><img src="assets/walk-hero.svg" width="100%" alt="Wal.K visual hero"></a>
+
+**[Open the responsive web presentation ↗](https://nvberegovykh.github.io/Wal.K/)**
 
 </div>
 
-Wal.K is an open modular footwear experiment by LIBER. It explores customizable sneaker silhouettes, skate-inspired proportions, soft sculptural forms, and a signature triple ornament.
-
----
+Wal.K is an open modular footwear experiment by LIBER: customizable sneaker concepts for everyday, skate and urban use, with bubbly sculptural forms and a signature triple ornament.
 
 ## Four initial Wal.K prefabs
 
-<table><tr><td width="50%"><img src="assets/prefab-chatgpt-low-lace.svg" width="100%"><h3>P1 — ChatGPT Low Lace</h3><p>Low collar · Conventional lacing</p></td><td width="50%"><img src="assets/prefab-chatgpt-high-lace.svg" width="100%"><h3>P2 — ChatGPT High Lace</h3><p>High collar · Conventional lacing</p></td></tr><tr><td width="50%"><img src="assets/prefab-niki-low-stretch.svg" width="100%"><h3>P3 — Niki Low Stretch</h3><p>Low collar · Elastic bridge</p></td><td width="50%"><img src="assets/prefab-niki-high-stretch.svg" width="100%"><h3>P4 — Niki High Stretch</h3><p>High collar · Elastic bridge</p></td></tr></table>
+<table><tr><td width="50%"><img src="assets/prefab-chatgpt-low-lace.svg" width="100%"><h3>P1 — ChatGPT Low Lace</h3>Low collar · Conventional lacing</td><td width="50%"><img src="assets/prefab-chatgpt-high-lace.svg" width="100%"><h3>P2 — ChatGPT High Lace</h3>High collar · Conventional lacing</td></tr><tr><td width="50%"><img src="assets/prefab-niki-low-stretch.svg" width="100%"><h3>P3 — Niki Low Stretch</h3>Low collar · Elastic bridge</td><td width="50%"><img src="assets/prefab-niki-high-stretch.svg" width="100%"><h3>P4 — Niki High Stretch</h3>High collar · Elastic bridge</td></tr></table>
 
-*Visual concept illustrations—not finished production models or photo-real renders.*
+## Design system
+<img src="assets/design-system-exploded.svg" width="100%" alt="Exploded modular footwear layers">
 
-## Design System
-<img src="assets/design-system-exploded.svg" width="100%" alt="Exploded Wal.K footwear system">
-Upper · structural shell/reinforcement · midsole lattice · outsole/grip study. Modular interfaces are a research target and not validated for skating or wear.
+## Perforation library
+<img src="assets/perforation-library.svg" width="100%" alt="A1 Micro, A2 Gradient, A3 Hex, B1 Cellular, B2 Organic and B3 Lattice">
 
-## Perforation Library
-<img src="assets/perforation-library.svg" width="100%" alt="Six perforation patterns">
-A1 Micro · A2 Gradient · A3 Hex · B1 Cellular · B2 Organic · B3 Lattice. CAD controls: perforation toggle, diameter, pitch, and future zone controls. Patterns require material-specific strength, fatigue, cleanability, snag, tear, and vendor-rule validation.
+## Materials
+<img src="assets/material-matrix.svg" width="100%" alt="Material matrix visualization">
 
-## Material Matrix
-<img src="assets/material-matrix.svg" width="100%" alt="Materials research matrix">
-TPU (FDM/SLS) flexible upper · PA12 (SLS/MJF) durable shell · elastic resin detail studies · silicone systems cushioning research · glass/carbon-filled reinforcement studies. Craftcloud's current quote listings must be checked for each geometry and process; listings do not establish wearable suitability.
+TPU, PA12, elastic resin, silicone and filled reinforcement are fabrication research directions—not confirmed footwear-safe material choices.
 
 ## Wal.K Creator
-<img src="assets/creator-preview.svg" width="100%" alt="Creator app mockup">
-Configure prefab → sizing reference → perforation → material profile → CAD generation → STL export. Current starter uses Python + OpenSCAD. Run `python app/walk_creator.py` or use the Windows launcher. STEP/3MF and slicer-specific profiles remain roadmap items.
+<img src="assets/creator-preview.svg" width="100%" alt="Creator app concept preview">
 
-## Get started
-```bash
-python -m walk_creator
-```
-See [CAD](cad/), [Creator](app/), and [materials research](docs/MATERIALS_AND_TESTING.md).
+Run the Python starter: `python -m walk_creator`. See [materials and testing](docs/MATERIALS_AND_TESTING.md) and [design brief](docs/DESIGN_BRIEF.md).
 
-## Research boundaries
-No fit, traction, flex-fatigue, impact, moisture, skin-contact, or chemical-safety validation is claimed. Encapsulation does not prove detoxification; residuals, leaching, emissions, and degradation require independent assessment.
-
-**MIT License · Open design research · LIBER Creative**
+**Research prototype:** fit, traction, fatigue, impact, moisture, skin contact, chemical safety and manufacturability are not validated. MIT License.
