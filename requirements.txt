@@ -1,0 +1,1 @@
+# Wal.K Creator uses Python's standard library only. OpenSCAD is an external CAD dependency.
