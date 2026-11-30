@@ -8,131 +8,68 @@
 
 **An open footwear design experiment by LIBER Creative**
 
-[Design language](#design-language) · [Creator](#creator) · [Materials](#materials) · [Roadmap](#roadmap)
-
-<img src="assets/walk-hero.svg" width="100%" alt="Wal.K concept shoe silhouette illustration">
-
-*Skate-inspired everyday footwear — sculptural, bubbly, modular, and personal.*
+<img src="assets/walk-hero.svg" width="100%" alt="Wal.K concept hero">
 
 </div>
 
 ---
 
+## Four initial Wal.K prefabs
+
+<table><tr>
+<td align="center"><img src="assets/prefab-chatgpt-low-lace.svg" width="100%"><b>ChatGPT Low Lace</b><br/>Low collar · conventional lacing</td>
+<td align="center"><img src="assets/prefab-chatgpt-high-lace.svg" width="100%"><b>ChatGPT High Lace</b><br/>High collar · conventional lacing</td>
+</tr><tr>
+<td align="center"><img src="assets/prefab-niki-low-stretch.svg" width="100%"><b>Niki Low Stretch</b><br/>Low collar · elastic bridge</td>
+<td align="center"><img src="assets/prefab-niki-high-stretch.svg" width="100%"><b>Niki High Stretch</b><br/>High collar · elastic bridge</td>
+</tr></table>
+
 ## Design language
 
-Wal.K begins with a simple shape: a wide, grounded sole and an upper drawn as one fluid gesture. The original hand sketch is the origin—rounded collar, sweeping sidewall, long low profile, and circular heel-side element. We are developing that sketch into a coherent family rather than a single shoe.
+Wal.K starts from the hand sketch: a low, grounded platform, flowing upper, bubbly volume, and a signature three-part ornament. Four initial families explore two collar heights and two closure approaches.
 
-| Design principle | Direction |
-|---|---|
-| **Silhouette** | Low, wide, rounded, almost liquid |
-| **Feel** | Soft / bubbly, tactile, friendly |
-| **Use** | Everyday wear with skate-inspired styling |
-| **Signature** | Three-part ornament, interpreted as a motif—not copied from a specific cultural artifact |
-| **Construction** | Modular upper, sole and reinforcement research |
+## Perforation & material study
 
-## Four starting forms
+<img src="assets/perforation-material-study.svg" width="100%" alt="Wal.K perforation material study">
 
-<div align="center">
-<img src="assets/prefab-grid.svg" width="100%" alt="Four Wal.K footwear concept variations">
-</div>
-
-| Prefab | Collar | Closure | Concept |
-|---|---|---|---|
-| **ChatGPT Low Lace** | Low | Lace | Everyday skate profile |
-| **ChatGPT High Lace** | High | Lace | Padded, raised collar |
-| **Niki Low Stretch** | Low | Elastic bridge | Clean slip-on instep |
-| **Niki High Stretch** | High | Elastic bridge | High-collar slip-on |
-
-Preset names are design labels for the first four explorations. Geometry is deliberately simple and **not a validated shoe last or wearable prototype**.
+The CAD starter includes toggleable perforation and adjustable diameter/pitch. Material/process-specific hole sizes, fatigue behavior, wall thickness, cleaning, snag and tear risks need coupon testing and supplier design-rule review.
 
 ## Creator
 
-The first desktop tool is a small Python launcher for the parametric model. It lets you select a preset, enter foot-length and width references, and write/export a model using OpenSCAD.
+Configure a prefab and foot reference dimensions in the Python desktop app, generate the parametric OpenSCAD concept, then export STL. Material/process and slicing settings remain separate.
 
-### Quick start
+- **Requirements:** Python 3.10+ and OpenSCAD
+- **Windows:** launch `launch_wal_k.bat`
+- **Manual:** `python app/walk_creator.py`
 
-**Requirements:** Python 3.10+ and OpenSCAD installed.
+## Material research
 
-**Windows:** double-click `launch_wal_k.bat`
+| Part | Candidate families |
+|---|---|
+| Flexible upper | TPU / TPE / flexible TPU |
+| Sole concept | TPU; PA12 for rigid shape studies |
+| Reinforcement study | Glass/carbon-filled nylon; composites |
+| Cushion / soft insert | Elastic resins, silicone systems, elastomeric polyurethane |
+| Ornament | Fine resin or polymer accent |
 
-Or launch manually:
+Craftcloud's live listing and supplier rules must be checked for each quote. Material menu availability is not wearable safety or performance validation.
 
-```powershell
-py -3 -m pip install -r requirements.txt
-py -3 app/walk_creator.py
-```
+## Research safety
 
-**macOS / Linux:**
-
-```bash
-python3 -m pip install -r requirements.txt
-python3 app/walk_creator.py
-```
-
-The creator exports concept geometry to STL through OpenSCAD. Printer-specific slicing remains a separate step.
-
-## Perforation & material-aware design
-
-<div align="center">
-<img src="assets/perforation-material-study.svg" width="100%" alt="Wal.K perforation material study illustration">
-</div>
-
-The parametric concept shell now includes a toggleable perforation grid and editable hole diameter/pitch. The pattern is only a visual starting point: different manufacturing processes and flexible/rigid materials need different hole sizes, spacing, edge distances, and fatigue testing. A porous pattern can weaken flex zones or create snag, tear, moisture and cleaning issues.
-
-See the material/process matrix in [materials & test plan](docs/MATERIALS_AND_TESTING.md).
-
-## Materials
-
-Wal.K separates material functions rather than assuming one magic blend:
-
-- **Flexible body:** TPU/TPE elastomers and other documented systems for soft, resilient behavior. Silicone-like softness is a target—not a desktop FDM capability claim.
-- **Reinforcement:** fiberglass/resin research as a separate insert/component with controlled fabrication.
-- **Outsole:** abrasion and grip research; printable concept geometry is not a tested skate sole.
-- **Ornament:** molded, embossed, printed, or replaceable three-part badge.
-
-See [materials & test plan](docs/MATERIALS_AND_TESTING.md).
-
-> **Safety:** Do not skate in untested prototype footwear. Resin and fiberglass work can create chemical exposure, dust, splinters, and other hazards. Follow supplier SDS and use suitable controls. No skin-contact, protective, orthopedic, or performance claims are made.
+The repository may document high-level hazardous-material chemistry, emissions, lifecycle and analytical verification. It does not provide toxic gas production recipes or hazardous feedstock-to-wearable conversion procedures. Encapsulation is not proof of detoxification: residuals, leaching, emissions and degradation must be independently assessed.
 
 ## Roadmap
 
-- [x] Project identity, design brief and preset families
-- [x] Desktop launcher scaffold
-- [x] Parametric concept geometry
-- [x] STL workflow via OpenSCAD
-- [ ] More expressive upper and sole geometry
-- [ ] Foot-last references and measurement UX
-- [ ] Size grading and fit-test iterations
-- [ ] Modular upper / sole interfaces
-- [ ] Verified printer profiles and 3MF export
-- [ ] STEP export adapter research
-- [ ] Material sample matrix and flex-fatigue testing
-- [ ] Slip, abrasion, moisture, adhesion and wear evaluation
+- [x] Visual identity and four prefab directions
+- [x] Desktop Creator scaffold
+- [x] Parametric concept shell
+- [x] Perforation parameters
+- [x] Materials matrix
+- [ ] Fit/last reference workflow
+- [ ] Material-specific perforation presets
+- [ ] Upper/sole modular interfaces
+- [ ] STL / STEP / 3MF exporter research
+- [ ] Coupon tests: flex, fatigue, abrasion, traction, moisture and bonding
 
-## Repository map
+MIT License · Open design research · LIBER Creative
 
-```
-Wal.K/
-├── app/                     Desktop creator
-├── cad/                     Parametric OpenSCAD model
-├── assets/                   SVG identity and concept illustrations
-├── docs/                     Research & design notes
-├── launch_wal_k.bat          Windows launcher
-└── requirements.txt
-```
-
-## Contributing
-
-Ideas, measured observations, material notes, model improvements and fit-test feedback are welcome. Please separate **tested results**, **hypotheses**, and **visual concepts** in issues or pull requests.
-
-## License
-
-MIT — see [LICENSE](LICENSE).
-
-<div align="center">
-
-**LIBER Creative · Wal.K**
-
-*Walk your own form.*
-
-</div>
