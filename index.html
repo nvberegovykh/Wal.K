@@ -13,7 +13,7 @@
   <script type="importmap">
     {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"}}
   </script>
-  <script type="module" src="studio.js?v=b433951e"></script>
+  <script type="module" src="studio.js?v=0.1.0"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -21,7 +21,9 @@
       <a class="wordmark" href="#studio" aria-label="Wal.K Studio home">Wal<span>.</span>K</a>
       <nav class="top-links" aria-label="Main navigation">
         <a class="top-link active" href="#studio">Studio</a>
+        <a class="top-link" href="#modeler">Image modeler</a>
         <a class="top-link" href="#research">Research</a>
+        <a class="top-link" href="#collection">Collection</a>
       </nav>
       <div class="top-actions">
         <span class="saved-state" id="save-state"><i></i> Local draft</span>
@@ -125,8 +127,61 @@
       <p class="research-caveat">Fit, traction, fatigue, impact, moisture, skin contact, chemical safety and manufacturability have not been validated. Material labels alone do not establish wearability or safety.</p>
     </section>
 
-    <footer class="footer"><a class="wordmark footer-mark" href="#studio">Wal<span>.</span>K</a><span>Open footwear design research</span><div><a href="https://github.com/nvberegovykh/Wal.K">GitHub repository</a><span>·</span><a href="LICENSE">MIT license</a></div></footer>
+    <section id="modeler" class="image-modeler-section">
+      <div class="modeler-intro">
+        <p class="panel-kicker">IMAGE → PRODUCT FIELD</p>
+        <h2>Build a traceable concept from a reference.</h2>
+        <p>Drop in a product image, add two real scale anchors, then inspect the image-derived layer stack in the 3D viewer. Image processing stays in your browser.</p>
+      </div>
+      <div class="modeler-grid">
+        <div class="modeler-input-card">
+          <label class="upload-zone" id="image-drop-zone" for="reference-image">
+            <input id="reference-image" type="file" accept="image/png,image/jpeg,image/webp">
+            <span class="upload-icon">↑</span><b id="upload-title">Choose or drop a product image</b>
+            <small>PNG, JPG or WebP · processed locally in this browser</small>
+            <img id="segmentation-preview" alt="Selected product reference preview" hidden>
+          </label>
+          <div class="modeler-anchors">
+            <label>Known product length<input id="anchor-length" type="number" min="1" max="1000" value="260"><span>mm</span></label>
+            <label>Maximum width<input id="anchor-width" type="number" min="1" max="500" value="100"><span>mm</span></label>
+          </div>
+          <div class="modeler-actions"><button id="build-from-image" class="primary-button" type="button" disabled>Build layered concept <span>↗</span></button><span id="modeler-status" role="status">Add an image to begin.</span></div>
+        </div>
+        <div class="modeler-result-card">
+          <div class="result-heading"><div><span class="panel-kicker">BUILD TRACE</span><h3 id="modeler-result-title">Waiting for reference</h3></div><span class="release-chip" id="release-chip">NOT RELEASED</span></div>
+          <div class="layer-stack" id="layer-stack"><div class="layer-row"><i></i><span>Outsole</span><small>Will be derived</small></div><div class="layer-row"><i></i><span>Midsole</span><small>Will be derived</small></div><div class="layer-row"><i></i><span>Upper</span><small>Will be derived</small></div></div>
+          <div class="equation-card"><span>FIELD</span><code>X(s, θ) = (L(s − ½), W(s) cos θ, C(s) + H(s) sin θ)</code><p id="equation-status">Geometry and scale equations have not run.</p></div>
+          <div class="modeler-downloads"><button data-download="glb" type="button" disabled>3D model · GLB</button><button data-download="scad" type="button" disabled>Design script · SCAD</button><button data-download="manifest" type="button" disabled>Graph + logs · JSON</button></div>
+          <p class="modeler-gate-note">A single photograph cannot reveal hidden geometry, fit or process limits. Equation passes are concept checks; physical and manufacturing release stays blocked.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="collection" class="collection-band" aria-labelledby="collection-title">
+      <div class="collection-heading-row"><div><p class="panel-kicker">LIBER / FULL STOP</p><h2 id="collection-title">One collection. Four open studies.</h2></div><a href="https://github.com/nvberegovykh/Liber-Full-Stop" target="_blank" rel="noopener noreferrer">Collection notes <span>↗</span></a></div>
+      <div class="collection-grid">
+        <a class="collection-card current" href="#studio" aria-current="page">
+          <div class="collection-image"><img src="assets/product/p1-low-lace.jpg" alt="Wal.K modular footwear concept" loading="lazy"><span>02 / FOOTWEAR</span></div>
+          <div class="collection-copy"><span class="collection-index">01</span><div><h3>Wal.K</h3><p>Modular footwear · product studio</p></div><b aria-hidden="true">↗</b></div>
+        </a>
+        <a class="collection-card" href="https://nvberegovykh.github.io/walp-creative-console/" target="_blank" rel="noopener noreferrer">
+          <div class="collection-image"><img src="https://raw.githubusercontent.com/nvberegovykh/walp-creative-console/main/walp-console-cutout.png" alt="Wal.P creative control console concept" loading="lazy"><span>03 / CONTROL</span></div>
+          <div class="collection-copy"><span class="collection-index">02</span><div><h3>Wal.P</h3><p>Creative control console for 3D and BIM</p></div><b aria-hidden="true">↗</b></div>
+        </a>
+        <a class="collection-card" href="https://nvberegovykh.github.io/Liber-Full-Stop/" target="_blank" rel="noopener noreferrer">
+          <div class="collection-image"><img src="https://raw.githubusercontent.com/nvberegovykh/Liber-Full-Stop/main/assets/wal-s-hero.png" alt="Wal.S gyroid sportswear set concept" loading="lazy"><span>01 / APPAREL</span></div>
+          <div class="collection-copy"><span class="collection-index">03</span><div><h3>Wal.S</h3><p>Gyroid sport set · apparel concept</p></div><b aria-hidden="true">↗</b></div>
+        </a>
+        <a class="collection-card" href="https://nvberegovykh.github.io/form-field-chair/" target="_blank" rel="noopener noreferrer">
+          <div class="collection-image"><img src="https://raw.githubusercontent.com/nvberegovykh/form-field-chair/main/assets/chair-concept-v02.jpg" alt="Form / Field chair concept render" loading="lazy"><span>04 / FURNITURE</span></div>
+          <div class="collection-copy"><span class="collection-index">04</span><div><h3>Form / Field</h3><p>Body-aware furniture research concept</p></div><b aria-hidden="true">↗</b></div>
+        </a>
+      </div>
+    </section>
+
+  <footer class="footer"><a class="wordmark footer-mark" href="#studio">Wal<span>.</span>K</a><span>Open footwear design research</span><div><a href="https://github.com/nvberegovykh/Wal.K">GitHub repository</a><span>·</span><a href="LICENSE">MIT license</a></div></footer>
   </div>
   <dialog id="toast" class="toast"><span id="toast-message"></span></dialog>
+  <script type="module" src="modeler.js?v=0.1.0"></script>
 </body>
 </html>

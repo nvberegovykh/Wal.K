@@ -1,0 +1,120 @@
+{
+  "schema": "walk.image-product-graph/1.0",
+  "source_hash_sha256": "316bf14c65477c03975520d9a0574bbeee6f57944487428117b59476aa230fd8",
+  "nodes": [
+    {
+      "id": "input.image",
+      "type": "image",
+      "depends_on": [],
+      "status": "complete",
+      "hash": "316bf14c65477c03975520d9a0574bbeee6f57944487428117b59476aa230fd8"
+    },
+    {
+      "id": "perception.segment",
+      "type": "deterministic-image-worker",
+      "depends_on": [
+        "input.image"
+      ],
+      "status": "complete",
+      "method": "Otsu luminance threshold + largest 8-connected component",
+      "threshold": 108,
+      "foreground_pixels": 133993,
+      "bbox_px": [
+        181,
+        41,
+        787,
+        460
+      ],
+      "confidence": 0.72
+    },
+    {
+      "id": "anchors.scale",
+      "type": "user-anchors",
+      "depends_on": [
+        "perception.segment"
+      ],
+      "status": "complete",
+      "length_mm": 260.0,
+      "width_mm": 100.0,
+      "projection_note": "Length and width are user-provided anchors; the image is oblique."
+    },
+    {
+      "id": "fields.cross_section",
+      "type": "parametric-field",
+      "depends_on": [
+        "perception.segment",
+        "anchors.scale"
+      ],
+      "status": "complete",
+      "equation": "X(s,theta)=(L*(s-0.5), W(s)*cos(theta), C(s)+H(s)*sin(theta))",
+      "s_domain": [
+        0,
+        1
+      ],
+      "theta_domain_rad": [
+        0,
+        6.283185
+      ],
+      "station_count": 81,
+      "confidence": {
+        "longitudinal_silhouette": 0.48,
+        "height": 0.24,
+        "transverse_width": 0.18
+      }
+    },
+    {
+      "id": "layer.outsole",
+      "type": "manufacturing-layer",
+      "depends_on": [
+        "fields.cross_section"
+      ],
+      "status": "complete",
+      "equation": "Z_b(s) .. Z_b(s)+t_outsole",
+      "material": "unassigned"
+    },
+    {
+      "id": "layer.midsole",
+      "type": "manufacturing-layer",
+      "depends_on": [
+        "fields.cross_section"
+      ],
+      "status": "complete",
+      "equation": "Z_b(s)+t_outsole .. Z_b(s)+t_outsole+t_midsole",
+      "material": "unassigned"
+    },
+    {
+      "id": "layer.upper",
+      "type": "manufacturing-layer",
+      "depends_on": [
+        "fields.cross_section"
+      ],
+      "status": "complete",
+      "equation": "Z_b(s)+t_outsole+t_midsole .. Z_top(s)",
+      "material": "unassigned"
+    },
+    {
+      "id": "validation.equations",
+      "type": "gate-worker",
+      "depends_on": [
+        "fields.cross_section",
+        "layer.outsole",
+        "layer.midsole",
+        "layer.upper"
+      ],
+      "status": "complete",
+      "release_state": "blocked_pending_evidence"
+    },
+    {
+      "id": "export.design-script",
+      "type": "export-worker",
+      "depends_on": [
+        "validation.equations"
+      ],
+      "status": "complete",
+      "outputs": [
+        "wal-k-reference-build.scad",
+        "wal-k-reference-build.glb"
+      ]
+    }
+  ]
+}

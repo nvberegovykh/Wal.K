@@ -19,6 +19,12 @@ The Pages app opens directly into the builder. Rotate the live 3D concept, switc
 
 The browser viewer is a visual concept model. JSON export records configuration choices; it is not a manufacturing file. For the parametric OpenSCAD study, see [`cad/walk_base.scad`](cad/walk_base.scad). The desktop starter can export an STL concept shell when OpenSCAD is installed.
 
+## Model a reference image
+
+Open **Image modeler** in the web app to segment a product reference locally, enter measured length and width anchors, inspect the resulting outsole / midsole / upper in the 3D viewer, and download GLB, OpenSCAD, and a dependency graph. For reproducible command-line builds and the equation gates, see [`docs/IMAGE_TO_PRODUCT.md`](docs/IMAGE_TO_PRODUCT.md).
+
+The checked-in [reference GLB](examples/reference-build/wal-k-reference-build.glb) and [layered design script](examples/reference-build/wal-k-reference-build.scad) are generated from a single oblique shoe image. The source photo is not included. The mesh is an editable concept shell; it is not validated for fit, materials, manufacturing tolerances, or wear.
+
 ## Four starting families
 
 | Family | Profile | Closure | Study render |
@@ -38,6 +44,10 @@ The studio also includes a separate unbranded heel detail and a lilac side rende
 - **Validation:** plan flex cycling, compression, abrasion, bonding, moisture, thermal, slip, fit and skin-contact investigations before any wear claim.
 
 See [`docs/MATERIALS_AND_TESTING.md`](docs/MATERIALS_AND_TESTING.md) and [`docs/EXPORTS_AND_SIZE_GRADING.md`](docs/EXPORTS_AND_SIZE_GRADING.md) for the full notes and limits.
+
+## LIBER / Full Stop collection
+
+Wal.K is one of four independent concept studies. Open the [Full Stop collection](https://github.com/nvberegovykh/Liber-Full-Stop), [Wal.P creative console](https://nvberegovykh.github.io/walp-creative-console/), [Wal.S apparel concept](https://nvberegovykh.github.io/Liber-Full-Stop/), and [Form / Field chair study](https://nvberegovykh.github.io/form-field-chair/).
 
 ## Run the desktop starter
 

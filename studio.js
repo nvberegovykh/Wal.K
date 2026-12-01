@@ -157,3 +157,5 @@ function download(){const blob=new Blob([JSON.stringify(config(),null,2)],{type:
 $('#download-spec').addEventListener('click',download);$('#export-top').addEventListener('click',download);
 $('#more-actions').addEventListener('click',()=>{const txt='Wal.K Studio\nA research prototype for modular footwear form studies.\n\nChoose a family, inspect the 3D model, then export the configuration as JSON.';navigator.clipboard?.writeText(txt);$('#toast-message').textContent='Studio details copied';$('#toast').show();setTimeout(()=>$('#toast').close(),1600);});
 document.querySelectorAll('input,select').forEach(el=>el.addEventListener('change',()=>{$('#save-state').innerHTML='<i></i> Draft updated';}));
+
+export {shoe,controls,camera};

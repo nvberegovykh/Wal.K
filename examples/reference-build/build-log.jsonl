@@ -1,0 +1,6 @@
+{"time": "2026-12-01T07:22:08.956700+00:00", "node": "perception.segment", "status": "complete", "message": "Largest high-contrast component isolated.", "threshold": 108, "component_pixels": 133993, "component_fraction": 0.28465}
+{"time": "2026-12-01T07:22:08.987343+00:00", "node": "geometry.fields", "status": "complete", "message": "Station tensor field derived from the silhouette plus explicit width prior.", "station_count": 81, "length_anchor_mm": 260.0, "width_anchor_mm": 100.0, "apparent_height_mm": 179.77, "constrained_height_mm": 108.05, "width_field_source": "user anchor + normalized footwear taper prior"}
+{"time": "2026-12-01T07:22:08.987460+00:00", "node": "validation.equations", "status": "complete", "message": "Equation and mesh preflight completed; manufacturing release remains gated.", "pass_count": 4, "check_count": 7, "release_ready": false}
+{"time": "2026-12-01T07:22:09.048402+00:00", "node": "export.scad", "status": "complete", "message": "Layered OpenSCAD polyhedra written.", "path": "wal-k-reference-build.scad"}
+{"time": "2026-12-01T07:22:09.048419+00:00", "node": "export.glb", "status": "complete", "message": "Layered glTF binary preview written.", "path": "wal-k-reference-build.glb"}
+{"time": "2026-12-01T07:22:09.048424+00:00", "node": "build.complete", "status": "complete", "elapsed_seconds": 0.833, "release_ready": false}

@@ -1,0 +1,596 @@
+{
+  "product": "Wal.K image-derived reference concept",
+  "engine_version": "0.1.0",
+  "source": {
+    "sha256": "316bf14c65477c03975520d9a0574bbeee6f57944487428117b59476aa230fd8",
+    "file_name": "Screenshot 2026-12-01 at 1.36.17 AM.png",
+    "dimensions_px": [
+      934,
+      504
+    ],
+    "not_copied_to_output": true
+  },
+  "anchors_mm": {
+    "length": 260.0,
+    "width": 100.0
+  },
+  "coordinate_field": "X(s,theta)=(L*(s-0.5), W(s)*cos(theta), C(s)+H(s)*sin(theta))",
+  "station_count": 81,
+  "field_stations": [
+    {
+      "s": 0.0,
+      "bottom_z_mm": 12.892,
+      "top_z_mm": 35.962,
+      "width_mm": 69.0
+    },
+    {
+      "s": 0.0125,
+      "bottom_z_mm": 11.936,
+      "top_z_mm": 35.007,
+      "width_mm": 76.958
+    },
+    {
+      "s": 0.025,
+      "bottom_z_mm": 11.102,
+      "top_z_mm": 34.173,
+      "width_mm": 79.644
+    },
+    {
+      "s": 0.0375,
+      "bottom_z_mm": 9.33,
+      "top_z_mm": 32.838,
+      "width_mm": 81.614
+    },
+    {
+      "s": 0.05,
+      "bottom_z_mm": 7.819,
+      "top_z_mm": 34.35,
+      "width_mm": 83.223
+    },
+    {
+      "s": 0.0625,
+      "bottom_z_mm": 6.568,
+      "top_z_mm": 35.549,
+      "width_mm": 84.605
+    },
+    {
+      "s": 0.075,
+      "bottom_z_mm": 5.108,
+      "top_z_mm": 36.591,
+      "width_mm": 85.827
+    },
+    {
+      "s": 0.0875,
+      "bottom_z_mm": 3.805,
+      "top_z_mm": 37.477,
+      "width_mm": 86.927
+    },
+    {
+      "s": 0.1,
+      "bottom_z_mm": 2.658,
+      "top_z_mm": 38.259,
+      "width_mm": 87.93
+    },
+    {
+      "s": 0.1125,
+      "bottom_z_mm": 1.824,
+      "top_z_mm": 38.989,
+      "width_mm": 88.853
+    },
+    {
+      "s": 0.125,
+      "bottom_z_mm": 0.99,
+      "top_z_mm": 39.719,
+      "width_mm": 89.709
+    },
+    {
+      "s": 0.1375,
+      "bottom_z_mm": 0.625,
+      "top_z_mm": 40.448,
+      "width_mm": 90.505
+    },
+    {
+      "s": 0.15,
+      "bottom_z_mm": 0.261,
+      "top_z_mm": 41.23,
+      "width_mm": 91.25
+    },
+    {
+      "s": 0.1625,
+      "bottom_z_mm": 0.156,
+      "top_z_mm": 41.96,
+      "width_mm": 91.947
+    },
+    {
+      "s": 0.175,
+      "bottom_z_mm": 0.0,
+      "top_z_mm": 42.794,
+      "width_mm": 92.602
+    },
+    {
+      "s": 0.1875,
+      "bottom_z_mm": 0.0,
+      "top_z_mm": 43.628,
+      "width_mm": 93.219
+    },
+    {
+      "s": 0.2,
+      "bottom_z_mm": 0.052,
+      "top_z_mm": 44.514,
+      "width_mm": 93.799
+    },
+    {
+      "s": 0.2125,
+      "bottom_z_mm": 0.208,
+      "top_z_mm": 45.348,
+      "width_mm": 94.345
+    },
+    {
+      "s": 0.225,
+      "bottom_z_mm": 0.261,
+      "top_z_mm": 46.286,
+      "width_mm": 94.86
+    },
+    {
+      "s": 0.2375,
+      "bottom_z_mm": 0.313,
+      "top_z_mm": 47.224,
+      "width_mm": 95.345
+    },
+    {
+      "s": 0.25,
+      "bottom_z_mm": 0.365,
+      "top_z_mm": 48.215,
+      "width_mm": 95.801
+    },
+    {
+      "s": 0.2625,
+      "bottom_z_mm": 0.417,
+      "top_z_mm": 49.205,
+      "width_mm": 96.229
+    },
+    {
+      "s": 0.275,
+      "bottom_z_mm": 0.469,
+      "top_z_mm": 50.508,
+      "width_mm": 96.631
+    },
+    {
+      "s": 0.2875,
+      "bottom_z_mm": 0.469,
+      "top_z_mm": 51.863,
+      "width_mm": 97.008
+    },
+    {
+      "s": 0.3,
+      "bottom_z_mm": 0.469,
+      "top_z_mm": 53.062,
+      "width_mm": 97.36
+    },
+    {
+      "s": 0.3125,
+      "bottom_z_mm": 0.521,
+      "top_z_mm": 54.365,
+      "width_mm": 97.688
+    },
+    {
+      "s": 0.325,
+      "bottom_z_mm": 0.573,
+      "top_z_mm": 55.721,
+      "width_mm": 97.992
+    },
+    {
+      "s": 0.3375,
+      "bottom_z_mm": 0.678,
+      "top_z_mm": 56.92,
+      "width_mm": 98.274
+    },
+    {
+      "s": 0.35,
+      "bottom_z_mm": 0.782,
+      "top_z_mm": 57.91,
+      "width_mm": 98.533
+    },
+    {
+      "s": 0.3625,
+      "bottom_z_mm": 0.938,
+      "top_z_mm": 59.057,
+      "width_mm": 98.771
+    },
+    {
+      "s": 0.375,
+      "bottom_z_mm": 1.095,
+      "top_z_mm": 60.464,
+      "width_mm": 98.986
+    },
+    {
+      "s": 0.3875,
+      "bottom_z_mm": 1.355,
+      "top_z_mm": 61.923,
+      "width_mm": 99.18
+    },
+    {
+      "s": 0.4,
+      "bottom_z_mm": 1.564,
+      "top_z_mm": 63.227,
+      "width_mm": 99.353
+    },
+    {
+      "s": 0.4125,
+      "bottom_z_mm": 1.876,
+      "top_z_mm": 64.53,
+      "width_mm": 99.506
+    },
+    {
+      "s": 0.425,
+      "bottom_z_mm": 2.033,
+      "top_z_mm": 66.198,
+      "width_mm": 99.637
+    },
+    {
+      "s": 0.4375,
+      "bottom_z_mm": 2.085,
+      "top_z_mm": 67.866,
+      "width_mm": 99.748
+    },
+    {
+      "s": 0.45,
+      "bottom_z_mm": 2.085,
+      "top_z_mm": 69.429,
+      "width_mm": 99.839
+    },
+    {
+      "s": 0.4625,
+      "bottom_z_mm": 2.502,
+      "top_z_mm": 70.993,
+      "width_mm": 99.91
+    },
+    {
+      "s": 0.475,
+      "bottom_z_mm": 2.919,
+      "top_z_mm": 73.286,
+      "width_mm": 99.96
+    },
+    {
+      "s": 0.4875,
+      "bottom_z_mm": 3.544,
+      "top_z_mm": 75.371,
+      "width_mm": 99.99
+    },
+    {
+      "s": 0.5,
+      "bottom_z_mm": 4.326,
+      "top_z_mm": 77.196,
+      "width_mm": 100.0
+    },
+    {
+      "s": 0.5125,
+      "bottom_z_mm": 5.212,
+      "top_z_mm": 79.333,
+      "width_mm": 99.99
+    },
+    {
+      "s": 0.525,
+      "bottom_z_mm": 5.838,
+      "top_z_mm": 81.731,
+      "width_mm": 99.96
+    },
+    {
+      "s": 0.5375,
+      "bottom_z_mm": 6.516,
+      "top_z_mm": 84.024,
+      "width_mm": 99.91
+    },
+    {
+      "s": 0.55,
+      "bottom_z_mm": 7.245,
+      "top_z_mm": 86.265,
+      "width_mm": 99.839
+    },
+    {
+      "s": 0.5625,
+      "bottom_z_mm": 8.027,
+      "top_z_mm": 88.767,
+      "width_mm": 99.748
+    },
+    {
+      "s": 0.575,
+      "bottom_z_mm": 8.809,
+      "top_z_mm": 91.478,
+      "width_mm": 99.637
+    },
+    {
+      "s": 0.5875,
+      "bottom_z_mm": 9.643,
+      "top_z_mm": 94.345,
+      "width_mm": 99.506
+    },
+    {
+      "s": 0.6,
+      "bottom_z_mm": 10.529,
+      "top_z_mm": 96.847,
+      "width_mm": 99.353
+    },
+    {
+      "s": 0.6125,
+      "bottom_z_mm": 11.415,
+      "top_z_mm": 99.14,
+      "width_mm": 99.18
+    },
+    {
+      "s": 0.625,
+      "bottom_z_mm": 12.458,
+      "top_z_mm": 100.86,
+      "width_mm": 98.986
+    },
+    {
+      "s": 0.6375,
+      "bottom_z_mm": 13.552,
+      "top_z_mm": 101.746,
+      "width_mm": 98.771
+    },
+    {
+      "s": 0.65,
+      "bottom_z_mm": 14.178,
+      "top_z_mm": 101.955,
+      "width_mm": 98.533
+    },
+    {
+      "s": 0.6625,
+      "bottom_z_mm": 14.491,
+      "top_z_mm": 101.694,
+      "width_mm": 98.274
+    },
+    {
+      "s": 0.675,
+      "bottom_z_mm": 14.647,
+      "top_z_mm": 101.173,
+      "width_mm": 97.992
+    },
+    {
+      "s": 0.6875,
+      "bottom_z_mm": 14.647,
+      "top_z_mm": 100.287,
+      "width_mm": 97.688
+    },
+    {
+      "s": 0.7,
+      "bottom_z_mm": 14.543,
+      "top_z_mm": 99.609,
+      "width_mm": 97.36
+    },
+    {
+      "s": 0.7125,
+      "bottom_z_mm": 15.429,
+      "top_z_mm": 99.192,
+      "width_mm": 97.008
+    },
+    {
+      "s": 0.725,
+      "bottom_z_mm": 16.523,
+      "top_z_mm": 99.14,
+      "width_mm": 96.631
+    },
+    {
+      "s": 0.7375,
+      "bottom_z_mm": 17.879,
+      "top_z_mm": 99.505,
+      "width_mm": 96.229
+    },
+    {
+      "s": 0.75,
+      "bottom_z_mm": 19.182,
+      "top_z_mm": 100.495,
+      "width_mm": 95.801
+    },
+    {
+      "s": 0.7625,
+      "bottom_z_mm": 20.589,
+      "top_z_mm": 101.642,
+      "width_mm": 95.345
+    },
+    {
+      "s": 0.775,
+      "bottom_z_mm": 21.371,
+      "top_z_mm": 102.841,
+      "width_mm": 94.86
+    },
+    {
+      "s": 0.7875,
+      "bottom_z_mm": 22.257,
+      "top_z_mm": 104.04,
+      "width_mm": 94.345
+    },
+    {
+      "s": 0.8,
+      "bottom_z_mm": 22.987,
+      "top_z_mm": 105.134,
+      "width_mm": 93.799
+    },
+    {
+      "s": 0.8125,
+      "bottom_z_mm": 23.716,
+      "top_z_mm": 106.125,
+      "width_mm": 93.219
+    },
+    {
+      "s": 0.825,
+      "bottom_z_mm": 24.342,
+      "top_z_mm": 106.907,
+      "width_mm": 92.602
+    },
+    {
+      "s": 0.8375,
+      "bottom_z_mm": 24.967,
+      "top_z_mm": 107.532,
+      "width_mm": 91.947
+    },
+    {
+      "s": 0.85,
+      "bottom_z_mm": 25.645,
+      "top_z_mm": 107.897,
+      "width_mm": 91.25
+    },
+    {
+      "s": 0.8625,
+      "bottom_z_mm": 26.062,
+      "top_z_mm": 108.053,
+      "width_mm": 90.505
+    },
+    {
+      "s": 0.875,
+      "bottom_z_mm": 26.375,
+      "top_z_mm": 107.949,
+      "width_mm": 89.709
+    },
+    {
+      "s": 0.8875,
+      "bottom_z_mm": 26.896,
+      "top_z_mm": 107.532,
+      "width_mm": 88.853
+    },
+    {
+      "s": 0.9,
+      "bottom_z_mm": 27.522,
+      "top_z_mm": 101.903,
+      "width_mm": 87.93
+    },
+    {
+      "s": 0.9125,
+      "bottom_z_mm": 28.095,
+      "top_z_mm": 95.804,
+      "width_mm": 86.927
+    },
+    {
+      "s": 0.925,
+      "bottom_z_mm": 29.033,
+      "top_z_mm": 89.497,
+      "width_mm": 85.827
+    },
+    {
+      "s": 0.9375,
+      "bottom_z_mm": 30.284,
+      "top_z_mm": 81.626,
+      "width_mm": 84.605
+    },
+    {
+      "s": 0.95,
+      "bottom_z_mm": 31.535,
+      "top_z_mm": 72.088,
+      "width_mm": 83.223
+    },
+    {
+      "s": 0.9625,
+      "bottom_z_mm": 32.89,
+      "top_z_mm": 66.719,
+      "width_mm": 81.614
+    },
+    {
+      "s": 0.975,
+      "bottom_z_mm": 34.506,
+      "top_z_mm": 60.881,
+      "width_mm": 79.644
+    },
+    {
+      "s": 0.9875,
+      "bottom_z_mm": 35.327,
+      "top_z_mm": 58.397,
+      "width_mm": 76.958
+    },
+    {
+      "s": 1.0,
+      "bottom_z_mm": 36.174,
+      "top_z_mm": 59.245,
+      "width_mm": 69.0
+    }
+  ],
+  "layers": [
+    {
+      "id": "outsole",
+      "material": "unassigned",
+      "color": [
+        0.26,
+        0.27,
+        0.31,
+        1
+      ],
+      "equation": "Z_b(s) .. Z_b(s)+t_outsole",
+      "thickness_mm": 12.966
+    },
+    {
+      "id": "midsole",
+      "material": "unassigned",
+      "color": [
+        0.67,
+        0.65,
+        0.72,
+        1
+      ],
+      "equation": "Z_b(s)+t_outsole .. Z_b(s)+t_outsole+t_midsole",
+      "thickness_mm": 8.104
+    },
+    {
+      "id": "upper",
+      "material": "unassigned",
+      "color": [
+        0.73,
+        0.61,
+        0.92,
+        1
+      ],
+      "equation": "Z_b(s)+t_outsole+t_midsole .. Z_top(s)",
+      "thickness_mm": null
+    }
+  ],
+  "checks": [
+    {
+      "id": "finite_field",
+      "status": "PASS",
+      "equation": "all values in X(s,theta) are finite"
+    },
+    {
+      "id": "station_domain",
+      "status": "PASS",
+      "equation": "0=s0 < s1 < ... < sN=1"
+    },
+    {
+      "id": "positive_scale",
+      "status": "PASS",
+      "equation": "L>0, W_anchor>0, W(s)>0"
+    },
+    {
+      "id": "layer_clearance",
+      "status": "PASS",
+      "equation": "Z_top(s)>Z_bottom(s)+t_outsole+t_midsole"
+    },
+    {
+      "id": "fit_validation",
+      "status": "BLOCKED",
+      "equation": "Requires calibrated foot scan + fit review"
+    },
+    {
+      "id": "process_material_validation",
+      "status": "BLOCKED",
+      "equation": "Requires material grade + process envelope + tolerance stack"
+    },
+    {
+      "id": "physical_testing",
+      "status": "BLOCKED",
+      "equation": "Requires structural, fatigue, traction, and safety evidence"
+    }
+  ],
+  "release_ready": false,
+  "release_blockers": [
+    "Single oblique image: hidden surfaces and true orthographic dimensions are unknown.",
+    "No calibrated foot scan, fit trial, manufacturing process, material grade, or tolerance stack.",
+    "No structural, fatigue, traction, chemical, or skin-contact test evidence."
+  ],
+  "outputs": [
+    "dependency-graph.json",
+    "wal-k-reference-build.scad",
+    "wal-k-reference-build.glb",
+    "manufacturing-gates.md",
+    "build-log.jsonl",
+    "build-manifest.json"
+  ]
+}
