@@ -10,11 +10,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="studio.css?v=0.3.0">
+  <link rel="stylesheet" href="studio.css?v=0.3.3">
   <script type="importmap">
     {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"}}
   </script>
-  <script type="module" src="studio.js?v=0.3.0"></script>
+  <script type="module" src="studio.js?v=0.3.3"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -52,7 +52,14 @@
             <img id="product-image" src="assets/product/p1-low-lace.jpg" alt="Wal.K Low Lace footwear concept, side profile">
             <canvas id="shoe-canvas" aria-hidden="true" hidden></canvas>
             <div class="viewer-mode" role="group" aria-label="Preview mode"><button class="mode-button" data-mode="3d" aria-pressed="false" type="button">3D model</button><button class="mode-button active" data-mode="photo" aria-pressed="true" type="button">Product render</button></div>
-            <div class="model-dimensions" id="model-dimensions">EU 42 · 272 × 100 × 96 mm · L × W × H</div>
+            <div class="model-dimensions" id="model-dimensions">EU 42 · estimated concept dimensions</div>
+            <div class="camera-views" role="group" aria-label="3D camera view">
+              <button class="camera-view active" data-camera="quarter" aria-pressed="true" type="button">3/4</button>
+              <button class="camera-view" data-camera="side" aria-pressed="false" type="button">Side</button>
+              <button class="camera-view" data-camera="top" aria-pressed="false" type="button">Top</button>
+              <button class="camera-view" data-camera="heel" aria-pressed="false" type="button">Heel</button>
+            </div>
+            <div class="viewer-hint" id="viewer-hint">Concept mesh · drag to rotate · scroll to zoom</div>
           </div>
         </div>
         <div class="gallery-strip" aria-label="Product render views">
@@ -95,7 +102,7 @@
             <p class="field-note">Live preview only. Color is not embedded in STL format.</p>
           </section>
         </div>
-        <div class="inspector-footer"><button id="download-spec" class="primary-button" type="button">Export sized STL <span>↗</span></button><div class="price-card"><span>PAIR PRICE ESTIMATE</span><strong>$220–$320</strong><small>Early made-to-order target · final quote depends on material and production method.</small></div><p>Concept model only · fit and manufacturing not yet validated.</p></div>
+        <div class="inspector-footer"><button id="download-spec" class="primary-button" type="button">Export sized STL <span>↗</span></button><div class="price-card"><span>ESTIMATED PAIR PRICE</span><strong id="price-readout">$260–$320</strong><small id="price-breakdown">Wal.K working target · final price depends on materials and production.</small></div><p>STL is a proportioned concept mesh; fit and manufacture still require validation.</p></div>
       </aside>
     </main>
 

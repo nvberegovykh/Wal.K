@@ -17,7 +17,7 @@ const productSources = {
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#f5f5f6');
 const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-camera.position.set(2.0, 2.35, 6.6);
+camera.position.set(1.05, 2.55, 3.7);
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -27,7 +27,7 @@ const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
 controls.dampingFactor = .07;
 controls.target.set(0, .48, 0);
-controls.minDistance = 3.7;
+controls.minDistance = 2.8;
 controls.maxDistance = 12;
 controls.maxPolarAngle = Math.PI * .48;
 scene.add(new THREE.HemisphereLight(0xffffff, 0xd5d2df, 2.2));
@@ -39,9 +39,11 @@ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadow
 
 const shoe = new THREE.Group(); scene.add(shoe);
 const parts = {};
+let designBounds = new THREE.Box3();
 const color = new THREE.Color('#b99bea');
 let exploded = false;
-let activeView = 'side';
+let activeView = 'quarter';
+const draftKey='walkk-studio-draft-v2';
 const mat = (c, roughness=.55, metalness=0) => new THREE.MeshStandardMaterial({color:c, roughness, metalness});
 const soleMat = mat('#dedce4', .72);
 const edgeMat = mat('#c9c6d1', .62);
@@ -105,7 +107,8 @@ function build(){
   // Sculpted pod outsole and a soft raised midsole band.
   loft('outsole',[[-1.54,.36,-.23,.17],[-1.32,.49,-.24,.2],[-.82,.55,-.25,.21],[-.1,.57,-.25,.22],[.62,.58,-.25,.22],[1.15,.53,-.24,.2],[1.46,.42,-.22,.17],[1.57,.25,-.22,.13]],soleMat).scale.z=width;
   loft('midsole',[[-1.49,.34,-.04,.11],[-1.27,.47,-.045,.12],[-.7,.52,-.045,.12],[.1,.54,-.04,.12],[.83,.52,-.04,.12],[1.32,.44,-.035,.11],[1.53,.25,-.025,.07]],edgeMat).scale.z=width;
-  for(let i=0;i<7;i++){const x=-1.14+i*.38,taper=Math.max(.84,1-Math.abs(x)*.1);for(const side of [-1,1])ball(`sole-pod-${i}-${side}`,[x,-.2,side*.49*width],[.36*taper,.105,.1*width],soleMat);}
+  // Keep the outsole continuous; segmented sphere pods made the side profile look lumpy.
+  for(let i=0;i<6;i++){const x=-1.18+i*.46;for(const side of [-1,1])tube(`flex-groove-${i}-${side}`,[[x,-.265,side*.52*width],[x+.04,-.335,side*.50*width],[x+.10,-.39,side*.44*width]],.012,mat('#b6b3bf',.82));}
   // Rounded upper shell: ankle and toe rise naturally toward the instep.
   loft('upper',[[-1.31,.27,.18,.22],[-1.08,.35,.2,.33],[-.8,.4,.2,.42],[-.48,.42,.18,.49],[-.12,.4,.14,.47],[.28,.38,.1,.41],[.65,.35,.05,.33],[.99,.3,.015,.24],[1.25,.2,0,.15]],upperMat).scale.z=width;
   // Heel counter and the signature triple pod ornament.
@@ -116,7 +119,8 @@ function build(){
   ball('pod-lower',[-1.39,.14,.25*width],[.09,.09,.08],detailMat,pods);
   // Eyelets and a real lace path, or a broad flexible bridge.
   // Layered quarter overlays create a clear toe, vamp and heel on both sides.
-  for(const side of [-1,1]){const z=side*.395*width,panelMat=mat('#d7c8f1',.56);tube(`quarter-overlay-${side}`, [[-1.02,.4,z],[-.76,.56,z*1.02],[-.42,.69,z*1.03],[.02,.68,z*1.02],[.42,.54,z],[.86,.34,z*.9]],.027,panelMat);tube(`toe-seam-${side}`, [[.08,.33,z*.95],[.38,.42,z*1.02],[.7,.39,z],[.99,.27,z*.84]],.014,mat('#efe9f7',.55));}
+  for(const side of [-1,1]){const z=side*.395*width,panelMat=mat('#d7c8f1',.56);tube(`quarter-overlay-${side}`, [[-1.02,.4,z],[-.76,.56,z*1.02],[-.42,.69,z*1.03],[.02,.68,z*1.02],[.42,.54,z],[.86,.34,z*.9]],.043,panelMat);
+    tube(`swoosh-panel-${side}`, [[-.68,.31,z*1.05],[-.35,.36,z*1.08],[.02,.49,z*1.08],[.42,.55,z*1.03],[.72,.42,z*.98]],.024,mat('#eee9f6',.58));tube(`toe-seam-${side}`, [[.08,.33,z*.95],[.38,.42,z*1.02],[.7,.39,z],[.99,.27,z*.84]],.014,mat('#efe9f7',.55));}
   ball('tongue',[-.13,.59,0],[.43,.075,.19],mat('#d5c5ef',.68));
   ball('collar-opening',[-.96,.62,0],[.19,.018,.16],darkMat);
   torus('low-collar-rim',[-.96,.65,0],.19,.035,mat('#e7def5',.49));
@@ -133,17 +137,23 @@ function build(){
     }
   }
   if(high){
-    const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.22,.28,.32,40,1,true),upperMat);shaft.name='high-collar-shaft';shaft.position.set(-.96,.79,0);shaft.scale.z=width;shaft.castShadow=true;shoe.add(shaft);
+    const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.22,.28,.32,48,2,false),upperMat);shaft.name='high-collar-shaft';shaft.position.set(-.96,.79,0);shaft.scale.z=width;shaft.castShadow=true;shoe.add(shaft);
     torus('high-collar-rim',[-.96,.96,0],.22,.045,mat('#eee7f7',.45));
     ball('high-collar-opening',[-.96,.965,0],[.18,.014,.14],darkMat);
   }
   shoe.position.set(0, 0, 0);
+  // Match the product renders: toe to the left, heel to the right.
+  shoe.rotation.y = Math.PI;
+  designBounds = getDesignBounds();
+  updateShoeScale();
   $('#product-subtitle').textContent=`Wal.K · ${high?'High':'Low'} / ${stretch?'Stretch':'Lace'}`;
   document.querySelectorAll('.variant-option').forEach(button=>{const selected=button.dataset.variant===p;button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',String(selected));});
   updateDimensions();
   showProductView(p);
   applyExploded();
-  updateUpperColor();
+  updatePartColors();
+  updatePrice();
+  saveDraft();
 }
 function showProductView(view){
   const family = view === 'heel' ? $('#model-select').value : view;
@@ -172,43 +182,95 @@ function applyExploded(){
     o.position.y=exploded?y:0;
   });
 }
-function updateUpperColor(){upperMat.color.set($('#color-upper').value);upperMat.needsUpdate=true;shoe.traverse(o=>{if(o.material?.color&&o.name==='stretch-bridge')o.material.color.set($('#color-upper').value);});}
+function updatePartColors(){
+  const upper=$('#color-upper').value,midsole=$('#color-midsole').value,outsole=$('#color-outsole').value;
+  upperMat.color.set(upper);edgeMat.color.set(midsole);soleMat.color.set(outsole);
+  shoe.traverse(o=>{
+    if(!o.material?.color)return;
+    if(['upper','stretch-bridge','tongue','high-collar-shaft'].includes(o.name)||o.name.startsWith('quarter-overlay'))o.material.color.set(upper);
+    else if(o.name==='midsole')o.material.color.set(midsole);
+    else if(o.name==='outsole')o.material.color.set(outsole);
+    o.material.needsUpdate=true;
+  });
+}
 function updateDimensions(){
-  const eu=Number($('#size-select').value), footLength=Math.round(eu*6.19), modelLength=footLength+12, width=Number($('#width-select').value),height=['p2','p4'].includes($('#model-select').value)?145:96;
+  const {eu,footLength,modelLength,width,height}=physicalDimensions();
   $('#length-readout').textContent=`${footLength} mm`;
   $('#model-length-readout').textContent=`${modelLength} mm`;
-  $('#model-dimensions').textContent=`EU ${eu} · ${modelLength} × ${width} × ${height} mm · L × W × H`;
+  $('#model-dimensions').textContent=`Approx. mesh bounds · EU ${eu} · ${modelLength} × ${width} × ${height} mm`;
+}
+function physicalDimensions(){
+  const eu=Number($('#size-select').value),footLength=Math.round(eu*6.19),modelLength=footLength+12,width=Number($('#width-select').value);
+  const size=designBounds.getSize(new THREE.Vector3());
+  const height=Math.round(size.y/size.x*modelLength);
+  return {eu,footLength,modelLength,width,height};
+}
+function getDesignBounds(){
+  const mesh=shoe.clone(true);mesh.scale.set(1,1,1);mesh.position.set(0,0,0);mesh.updateMatrixWorld(true);
+  return new THREE.Box3().setFromObject(mesh);
+}
+function updateShoeScale(){
+  if(!shoe.children.length)return;
+  const modelLength=Math.round(Number($('#size-select').value)*6.19)+12,scale=modelLength/272;
+  shoe.scale.set(scale,scale,1);
+}
+function updatePrice(){
+  // Keep the estimate honest until production costs are validated.
+  $('#price-readout').textContent='$260–$320';
+  $('#price-breakdown').textContent='Working Wal.K target · final price depends on materials and production method.';
+}
+function saveDraft(){
+  const draft={model:$('#model-select').value,size:$('#size-select').value,width:$('#width-select').value,colors:{upper:$('#color-upper').value,midsole:$('#color-midsole').value,outsole:$('#color-outsole').value}};
+  try{localStorage.setItem(draftKey,JSON.stringify(draft));$('#save-state').innerHTML='<i></i> Draft saved';}catch{$('#save-state').innerHTML='<i></i> Session only';}
+}
+function restoreDraft(){
+  try{
+    const draft=JSON.parse(localStorage.getItem(draftKey)||'null');if(!draft)return false;
+    if(['p1','p2','p3','p4'].includes(draft.model))$('#model-select').value=draft.model;
+    if([...$('#size-select').options].some(option=>option.value===draft.size))$('#size-select').value=draft.size;
+    if(['94','100','108'].includes(draft.width))$('#width-select').value=draft.width;
+    if(/^#[0-9a-f]{6}$/i.test(draft.colors?.upper||''))$('#color-upper').value=draft.colors.upper;
+    if(/^#[0-9a-f]{6}$/i.test(draft.colors?.midsole||''))$('#color-midsole').value=draft.colors.midsole;
+    if(/^#[0-9a-f]{6}$/i.test(draft.colors?.outsole||''))$('#color-outsole').value=draft.colors.outsole;
+    return true;
+  }catch{return false;}
 }
 function setPreviewMode(mode){
   const photo=mode==='photo';productImage.hidden=!photo;canvas.hidden=photo;
+  frame.dataset.previewMode=mode;
   document.querySelectorAll('.mode-button').forEach(button=>{const selected=button.dataset.mode===mode;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected));});
   if(!photo)requestAnimationFrame(resize);
 }
+function setCameraView(view){
+  const positions={quarter:[1.05,2.55,3.7],side:[0,1.05,3.8],top:[0,4.3,.01],heel:[-3.8,1.25,0]};
+  activeView=view;camera.position.set(...(positions[view]||positions.quarter));controls.target.set(0,.3,0);controls.update();
+  document.querySelectorAll('.camera-view').forEach(button=>{const selected=button.dataset.camera===view;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected));});
+}
 function exportStl(){
-  const eu=Number($('#size-select').value), footLength=eu*6.19, modelLength=footLength+12, width=Number($('#width-select').value),height=['p2','p4'].includes($('#model-select').value)?145:96;
+  const {eu,modelLength,width,height}=physicalDimensions();
   try{
-    const mesh=shoe.clone(true),omitted=[];mesh.traverse(object=>{if(object.isMesh&&object.name==='high-collar-shaft')omitted.push(object);});omitted.forEach(object=>object.parent?.remove(object));
-    mesh.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(mesh),size=bounds.getSize(new THREE.Vector3());
-    mesh.scale.set(modelLength/size.x,width/size.z,height/size.y);mesh.rotation.x=Math.PI/2;mesh.position.z=-bounds.min.y*height/size.y;mesh.updateMatrixWorld(true);
+    const mesh=shoe.clone(true);mesh.scale.set(1,1,1);mesh.position.set(0,0,0);
+    mesh.updateMatrixWorld(true);const bounds=designBounds,size=bounds.getSize(new THREE.Vector3());
+    mesh.scale.set(modelLength/size.x,modelLength/size.x,width/size.z);mesh.rotation.x=Math.PI/2;mesh.position.z=-bounds.min.y*mesh.scale.y;mesh.updateMatrixWorld(true);
     const data=new STLExporter().parse(mesh,{binary:true});
     const blob=new Blob([data],{type:'model/stl'}),url=URL.createObjectURL(blob),a=document.createElement('a');
     const style=$('#model-select').selectedOptions[0].textContent.toLowerCase().replaceAll(' ','-');
-    a.href=url;a.download=`walk-${style}-eu${eu}-${modelLength}x${width}x${height}mm.stl`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
-    $('#toast-message').textContent=`Sized STL exported · ${modelLength} × ${width} × ${height} mm`;
+    a.href=url;a.download=`walk-concept-${style}-eu${eu}-${modelLength}x${width}x${height}mm.stl`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+    $('#toast-message').textContent=`Sized concept STL exported · ${modelLength} × ${width} × ${height} mm`;
   }catch(error){$('#toast-message').textContent=`STL export failed: ${error.message||'model could not be serialized'}`;}
   $('#toast').show();setTimeout(()=>$('#toast').close(),4500);
 }
 function resize(){const w=frame.clientWidth,h=frame.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 new ResizeObserver(resize).observe(frame);resize();
 function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);}animate();
-requestAnimationFrame(()=>requestAnimationFrame(()=>{resize();$('#model-select').dispatchEvent(new Event('change',{bubbles:true}));setPreviewMode('photo');$('#save-state').innerHTML='<i></i> Local draft';loading?.classList.add('hidden');}));
+const restored=restoreDraft();
+requestAnimationFrame(()=>requestAnimationFrame(()=>{resize();$('#model-select').dispatchEvent(new Event('change',{bubbles:true}));setPreviewMode('photo');setCameraView('quarter');$('#save-state').innerHTML=`<i></i> ${restored?'Draft restored':'Draft ready'}`;loading?.classList.add('hidden');}));
 $('#model-select').addEventListener('change',build);
 $('#width-select').addEventListener('change',build);
-$('#size-select').addEventListener('change',()=>{updateDimensions();});
+$('#size-select').addEventListener('change',()=>{updateShoeScale();updateDimensions();updatePrice();saveDraft();setPreviewMode('3d');});
 document.querySelectorAll('.variant-option').forEach(button=>button.addEventListener('click',()=>{$('#model-select').value=button.dataset.variant;build();}));
-$('#color-upper').addEventListener('input',updateUpperColor);
-$('#color-midsole').addEventListener('input',()=>{edgeMat.color.set($('#color-midsole').value);});
-$('#color-outsole').addEventListener('input',()=>{soleMat.color.set($('#color-outsole').value);});
+document.querySelectorAll('#color-upper,#color-midsole,#color-outsole').forEach(input=>input.addEventListener('input',()=>{updatePartColors();saveDraft();setPreviewMode('3d');}));
+document.querySelectorAll('.camera-view').forEach(button=>button.addEventListener('click',()=>setCameraView(button.dataset.camera)));
 document.querySelectorAll('.mode-button').forEach(button=>button.addEventListener('click',()=>setPreviewMode(button.dataset.mode)));
 document.querySelectorAll('.step-button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.step-button').forEach(x=>x.classList.toggle('active',x===b));document.querySelector('#panel-'+b.dataset.section)?.scrollIntoView({behavior:'smooth',block:'start'});}));
 document.querySelectorAll('.gallery-thumb').forEach(b=>b.addEventListener('click',()=>{
@@ -219,6 +281,5 @@ document.querySelectorAll('.gallery-thumb').forEach(b=>b.addEventListener('click
 }));
 $('#fullscreen').addEventListener('click',async()=>{if(!document.fullscreenElement)await frame.requestFullscreen?.();else await document.exitFullscreen?.();});
 $('#download-spec').addEventListener('click',exportStl);$('#export-top').addEventListener('click',exportStl);
-document.querySelectorAll('input,select').forEach(el=>el.addEventListener('change',()=>{$('#save-state').innerHTML='<i></i> Draft updated';}));
 
 export {shoe,controls,camera};

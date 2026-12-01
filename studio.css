@@ -195,3 +195,11 @@ body{margin:0;background:#fff;color:var(--ink)}
 }
 
 .energy-proposal{display:flex;justify-content:space-between;gap:24px;margin:26px 0 0;padding:17px 20px;border:1px solid #c9c5d4;border-radius:12px;color:#3d3450;font:600 11px 'DM Sans',sans-serif;text-decoration:none}.energy-proposal span{font-weight:400;color:#797185}.energy-link{color:#428b7f!important}@media(max-width:700px){.energy-proposal{align-items:flex-start;flex-direction:column;gap:8px}}
+/* Functional 3D controls stay out of the photographic product view. */
+.camera-views{position:absolute;z-index:4;left:15px;top:15px;display:flex;gap:3px;padding:4px;background:#ffffffed;border:1px solid #e2e1e7;border-radius:6px;box-shadow:0 5px 18px #28233312}
+.camera-view{height:29px;min-width:45px;padding:0 9px;border:0;border-radius:4px;background:transparent;color:#777780;font-size:10px;font-weight:650;cursor:pointer}
+.camera-view:hover{background:#f6f4fb}
+.camera-view.active{background:var(--violet-soft);color:#563db0}
+.viewer-hint{position:absolute;z-index:3;right:15px;bottom:15px;padding:7px 9px;border:1px solid #e4e3e8;border-radius:4px;background:#ffffffdf;color:#777780;font-size:9px;pointer-events:none}
+.viewer-frame[data-preview-mode="photo"] .camera-views,.viewer-frame[data-preview-mode="photo"] .viewer-hint{display:none}
+@media(max-width:560px){.camera-views{left:9px;top:9px}.camera-view{min-width:40px;padding-inline:7px}.viewer-hint{right:9px;bottom:9px;font-size:8px}}
