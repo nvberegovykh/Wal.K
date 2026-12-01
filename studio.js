@@ -106,22 +106,34 @@ function build(){
       ball('perforation',[x,y,z],[.018,.013,.006],darkMat,bumps);
     }
   }
-  shoe.position.set(0, exploded? .18:0, 0);
+  shoe.position.set(0, 0, 0);
   $('#model-code').textContent=p.toUpperCase()+' / '+(high?'HIGH':'LOW')+' '+(stretch?'STRETCH':'LACE');
   $('#model-note').textContent=`${high?'Higher collar':'Low profile'} with ${stretch?'a flexible bridge closure':'conventional lace closure'}.`;
+  applyExploded();
   updateUpperColor();
+}
+function applyExploded(){
+  shoe.children.forEach(o=>{
+    let y=0;
+    if(o.name==='outsole')y=-.32;
+    else if(o.name==='midsole')y=-.15;
+    else if(o.name==='upper')y=.2;
+    else if(o.name==='high-collar'||o.name==='stretch-bridge'||o.name==='side-panel'||o.name==='collar-piping'||o.name==='perforation-preview'||o.name.startsWith('lace-')||o.name==='eyelet')y=.28;
+    else if(o.name==='heel-counter'||o.name==='heel-pods')y=.17;
+    o.position.y=exploded?y:0;
+  });
 }
 function updateUpperColor(){const c=$('.swatch.active')?.dataset.color||'#b99bea';upperMat.color.set(c);upperMat.needsUpdate=true;shoe.traverse(o=>{if(o.material?.color&&o.name==='stretch-bridge')o.material.color.set(c);});}
 function resize(){const w=frame.clientWidth,h=frame.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 new ResizeObserver(resize).observe(frame);resize();
 function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);}animate();
-requestAnimationFrame(()=>requestAnimationFrame(()=>{resize();$('#model-select').dispatchEvent(new Event('change',{bubbles:true}));loading.classList.add('hidden');}));
+requestAnimationFrame(()=>requestAnimationFrame(()=>{resize();$('#model-select').dispatchEvent(new Event('change',{bubbles:true}));$('#save-state').innerHTML='<i></i> Local draft';loading.classList.add('hidden');}));
 function setView(v){activeView=v;document.querySelectorAll('.camera-button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));const views={side:[0,2.25,6.1],top:[0,7,.01],heel:[-5,2.1,-.1],sole:[0,-6.2,.01]};const dest=new THREE.Vector3(...views[v]);camera.position.copy(dest);controls.target.set(0,.43,0);controls.update();}
 document.querySelectorAll('.camera-button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
 $('#reset-view').addEventListener('click',()=>setView('side'));
 $('#zoom-in').addEventListener('click',()=>{camera.position.multiplyScalar(.87);controls.update();});
 $('#zoom-out').addEventListener('click',()=>{camera.position.multiplyScalar(1.14);controls.update();});
-$('#explode-toggle').addEventListener('click',e=>{exploded=!exploded;e.currentTarget.classList.toggle('selected',exploded);shoe.position.y=exploded?.3:0;const upper=parts.upper;if(upper)upper.position.y=exploded?.34:0;if(parts['high-collar'])parts['high-collar'].position.y=exploded?.34:0;});
+$('#explode-toggle').addEventListener('click',e=>{exploded=!exploded;e.currentTarget.classList.toggle('selected',exploded);applyExploded();});
 $('#model-select').addEventListener('change',build);
 document.querySelectorAll('.swatch').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('#swatch-name').textContent=b.dataset.name;updateUpperColor();}));
 $('#width-select').addEventListener('change',build);
