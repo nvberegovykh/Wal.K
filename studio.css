@@ -193,3 +193,5 @@ body{margin:0;background:#fff;color:var(--ink)}
  .inspector-footer{padding-top:10px;padding-bottom:10px}
  .inspector-footer p{margin-top:6px}
 }
+
+.energy-proposal{display:flex;justify-content:space-between;gap:24px;margin:26px 0 0;padding:17px 20px;border:1px solid #c9c5d4;border-radius:12px;color:#3d3450;font:600 11px 'DM Sans',sans-serif;text-decoration:none}.energy-proposal span{font-weight:400;color:#797185}.energy-link{color:#428b7f!important}@media(max-width:700px){.energy-proposal{align-items:flex-start;flex-direction:column;gap:8px}}
