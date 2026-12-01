@@ -1,102 +1,62 @@
 <div align="center">
 
 # Wal.K
-### LIBER FOOTWEAR LAB
+### OPEN FOOTWEAR DESIGN STUDIO
 
-**PARAMETRIC · PRINTABLE · WEARABLE**
+<img src="assets/product/p1-low-lace.jpg" alt="Unbranded lilac Wal.K footwear concept in studio lighting" width="100%">
 
-<img src="assets/walk-hero.jpg" alt="Wal.K concept presentation" width="100%">
+**Explore the form. Configure a study. Keep the research open.**
 
-**Open modular footwear research for everyday, skate and urban use.**
+[Open the Wal.K Studio web app](https://nvberegovykh.github.io/Wal.K/) · [Read the design brief](docs/DESIGN_BRIEF.md) · [Browse the research](docs/MATERIALS_AND_TESTING.md)
 
 </div>
 
-Wal.K explores a customizable shoe platform with skate-inspired proportions, bubbly sculptural form, material-flexible components and the signature triple ornament.
+Wal.K is an open exploration of rounded, modular footwear forms. The project pairs a sculptural pod sole and flowing upper with a three-part heel detail. This repository contains the browser configurator, early parametric CAD, a desktop starter, and material and test planning.
 
----
+## Studio configurator
 
-## Four initial prefabs
+The Pages app opens directly into the builder. Rotate the live 3D concept, switch side/top/heel/sole camera views, inspect four collar and closure families, adjust fit references, colors and perforation studies, then download the selected configuration as JSON.
 
-### P1 — ChatGPT Low Lace
-<img src="assets/prefab-chatgpt-low-lace.jpg" alt="P1 ChatGPT Low Lace concept" width="100%">
+The browser viewer is a visual concept model. JSON export records configuration choices; it is not a manufacturing file. For the parametric OpenSCAD study, see [`cad/walk_base.scad`](cad/walk_base.scad). The desktop starter can export an STL concept shell when OpenSCAD is installed.
 
-Low collar · Conventional lacing
+## Four starting families
 
-### P2 — ChatGPT High Lace
-<img src="assets/prefab-chatgpt-high-lace.jpg" alt="P2 ChatGPT High Lace concept" width="100%">
+| Family | Profile | Closure | Study render |
+|---|---|---|---|
+| P1 | Low | Lace | ![Unbranded P1 low lace concept render](assets/product/p1-low-lace.jpg) |
+| P2 | High | Lace | ![Unbranded P2 high lace concept render](assets/product/p2-high-lace.jpg) |
+| P3 | Low | Stretch bridge | ![Unbranded P3 low stretch concept render](assets/product/p3-low-stretch.jpg) |
+| P4 | High | Stretch bridge | ![Unbranded P4 high stretch concept render](assets/product/p4-high-stretch.jpg) |
 
-High collar · Conventional lacing
+The studio also includes a separate unbranded heel detail and a lilac side render. All product studies are concept imagery, not validated footwear or manufacturing models.
 
-### P3 — Niki Low Stretch
-<img src="assets/prefab-niki-low-stretch.jpg" alt="P3 Niki Low Stretch concept" width="100%">
+## Research carried into the builder
 
-Low collar · Elastic bridge
+- **Form:** broad, rounded outsole; generous toe volume; continuous upper; modular collar and closure studies.
+- **Surface:** six perforation families (micro, gradient, hex, cellular, organic and lattice), with spacing controls for visual exploration.
+- **Materials:** TPU, PA12, elastic resin, silicone and filled reinforcement are research candidates. Labels do not establish suitability.
+- **Validation:** plan flex cycling, compression, abrasion, bonding, moisture, thermal, slip, fit and skin-contact investigations before any wear claim.
 
-### P4 — Niki High Stretch
-<img src="assets/prefab-niki-high-stretch.jpg" alt="P4 Niki High Stretch concept" width="100%">
+See [`docs/MATERIALS_AND_TESTING.md`](docs/MATERIALS_AND_TESTING.md) and [`docs/EXPORTS_AND_SIZE_GRADING.md`](docs/EXPORTS_AND_SIZE_GRADING.md) for the full notes and limits.
 
-High collar · Elastic bridge
-
-<sub>These images are design-direction illustrations, not finished footwear renders or validated manufacturing models.</sub>
-
----
-
-## Design system
-
-<img src="assets/design-system-exploded.jpg" alt="Wal.K conceptual footwear layer stack" width="100%">
-
-Upper · Structural shell / reinforcement · Midsole lattice · Outsole / grip study
-
-## Perforation library
-
-<img src="assets/perforation-library.jpg" alt="Wal.K perforation pattern families A1 Micro, A2 Gradient, A3 Hex, B1 Cellular, B2 Organic, B3 Lattice" width="100%">
-
-**Pattern families:** A1 Micro · A2 Gradient · A3 Hex · B1 Cellular · B2 Organic · B3 Lattice
-
-Research parameters: perforation on/off, pattern selection, diameter, pitch and component zones. Perforation geometry must be adjusted and tested for the specific process and material—including wall thickness, flex, tear resistance, snagging, cleanability and structural load.
-
-## Materials / fabrication paths
-
-<img src="assets/material-matrix.jpg" alt="Wal.K material and process matrix" width="100%">
-
-| Material family | Research use |
-|---|---|
-| TPU (FDM / SLS) | Flexible upper and flex zones |
-| PA12 (SLS / MJF) | Durable shell and structural parts |
-| Elastic resin | Fine-detail and surface studies |
-| Silicone systems | Soft feel and cushioning research |
-| Glass / carbon filled | Reinforcement and stiffness studies |
-
-Material availability, design rules and pricing depend on the selected service, process and geometry. Craftcloud compatibility is a sourcing investigation—not a claim of footwear suitability or safety.
-
-## Wal.K Creator
-
-<img src="assets/creator-preview.jpg" alt="Wal.K Creator interface concept" width="100%">
-
-Creator workflow: **Prefab → Size / fit reference → Perforation → Material profile → CAD generation → Export**
-
-Python starter:
+## Run the desktop starter
 
 ```bash
 python -m walk_creator
 ```
 
-Desktop launcher: `launch_wal_k.bat`
+The GUI is an early OpenSCAD launcher. Install OpenSCAD and use `launch_wal_k.bat` on Windows. STEP, 3MF and slicer-specific profiles are not implemented.
 
-- Current starter: Python GUI + OpenSCAD parametric model
-- Export starter: STL
-- STEP / 3MF and slicer-specific profiles: planned, not yet implemented
+## Safety and status
 
-## Research status & safety
-
-Wal.K is an open design experiment. Fit, traction, skate loads, flex fatigue, impact, moisture, skin-contact, chemical safety and manufacturability have not been validated. Encapsulation does not establish detoxification or safe material conversion; residuals, leaching, emissions and degradation require independent testing.
+Wal.K is an open design experiment. Fit, traction, fatigue, impact, moisture, skin contact, chemical safety and manufacturability have not been validated. Perforations and printed material names are visual research parameters, not performance specifications.
 
 ## Repository
 
-- [CAD](cad/)
-- [Creator app](app/)
+- [Web configurator](index.html)
+- [Parametric CAD](cad/)
+- [Desktop starter](app/)
 - [Design brief](docs/DESIGN_BRIEF.md)
-- [Materials & testing](docs/MATERIALS_AND_TESTING.md)
-- [Export and size grading](docs/EXPORTS_AND_SIZE_GRADING.md)
+- [Materials and testing](docs/MATERIALS_AND_TESTING.md)
 
-**MIT License · LIBER Creative**
+**MIT License**

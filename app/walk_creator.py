@@ -10,10 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 CAD = ROOT / "cad" / "walk_base.scad"
 
 PRESETS = {
-    "ChatGPT Low Lace": {"collar": 0, "closure": 0},
-    "ChatGPT High Lace": {"collar": 1, "closure": 0},
-    "Niki Low Stretch": {"collar": 0, "closure": 1},
-    "Niki High Stretch": {"collar": 1, "closure": 1},
+    "Low lace": {"collar": 0, "closure": 0},
+    "High lace": {"collar": 1, "closure": 0},
+    "Low stretch": {"collar": 0, "closure": 1},
+    "High stretch": {"collar": 1, "closure": 1},
 }
 
 def locate_openscad():

@@ -17,10 +17,10 @@ The original drawing suggests a single fluid upper form, a low and wide outsole,
 
 | Family | Collar | Closure |
 |---|---|---|
-| ChatGPT Low Lace | low | lace |
-| ChatGPT High Lace | high | lace |
-| Niki Low Stretch | low | stretch bridge |
-| Niki High Stretch | high | stretch bridge |
+| Low lace | low | lace |
+| High lace | high | lace |
+| Low stretch | low | stretch bridge |
+| High stretch | high | stretch bridge |
 
 The preset labels are design attribution for the initial concept families; they do not imply authorship of finished models.
 
