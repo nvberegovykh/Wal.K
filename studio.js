@@ -216,8 +216,8 @@ function updateShoeScale(){
 }
 function updatePrice(){
   // Keep the estimate honest until production costs are validated.
-  $('#price-readout').textContent='$260–$320';
-  $('#price-breakdown').textContent='Working Wal.K target · final price depends on materials and production method.';
+  $('#price-readout').textContent='$220–$320';
+  $('#price-breakdown').textContent='Early made-to-order target · final quote depends on material and production method.';
 }
 function saveDraft(){
   const draft={model:$('#model-select').value,size:$('#size-select').value,width:$('#width-select').value,colors:{upper:$('#color-upper').value,midsole:$('#color-midsole').value,outsole:$('#color-outsole').value}};
