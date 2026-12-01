@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
-import {shoe,controls,camera} from './studio.js?v=0.1.0';
+import {shoe,controls,camera} from './studio.js?v=0.2.0';
 
 const $=s=>document.querySelector(s);
 const fileInput=$('#reference-image'), drop=$('#image-drop-zone'), buildButton=$('#build-from-image');
