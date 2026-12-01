@@ -11,11 +11,13 @@ Use measured foot dimensions in millimetres, not shoe-label conversion alone:
 - desired toe allowance
 - intended sock thickness
 
-Foot dimensions alone are not a validated shoe last. The current model is only a parametric visual shell.
+Foot dimensions alone are not a validated shoe last. The browser geometry is a visual concept shell with simplified parts, not a foot-shaped, hollow, fit-validated shoe. Treat the dimensions as configurable study envelopes only.
 
 ## Export pipeline
 
-**Current:** Python GUI → OpenSCAD source → STL via OpenSCAD CLI.
+**Browser studio:** choose one of four styles, EU size and width, then export a binary STL in millimetres. Model length uses the displayed starting foot-length reference plus 12 mm toe allowance; width follows the selected width. Low and high collar variants use 96 mm and 145 mm concept heights. STL stores surface geometry only, so material colors are not carried through.
+
+**Desktop starter:** Python GUI → OpenSCAD source → STL via OpenSCAD CLI.
 
 **Planned, not yet implemented:**
 - 3MF (validate target slicer workflows)

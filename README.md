@@ -15,31 +15,25 @@ Wal.K is an open exploration of rounded, modular footwear forms. The project pai
 
 ## Studio configurator
 
-The Pages app opens directly into the product studio. Inspect the high-resolution P1–P4 product studies and heel detail, choose a family, set fit and surface references, and export the selected configuration as JSON. The main preview uses the authored product renders; it does not present the coarse procedural mesh as finished footwear.
+The Pages app opens with an authored product render and an adjustable 3D concept model. Choose Low Lace, High Lace, Low Stretch or High Stretch; set an EU size and width; recolor the upper, midsole and outsole; then export a dimensioned STL study. The STL is not fit-validated, manufacturing-released, or suitable for wear.
 
-The browser viewer is a visual concept model. JSON export records configuration choices; it is not a manufacturing file. For the parametric OpenSCAD study, see [`cad/walk_base.scad`](cad/walk_base.scad). The desktop starter can export an STL concept shell when OpenSCAD is installed.
+The product render is authored reference imagery; the adjustable 3D model is a separate parametric concept mesh. STL preserves geometry and millimetre scale, but not material colors. For the accompanying parametric OpenSCAD study and sizing assumptions, see [`cad/walk_base.scad`](cad/walk_base.scad) and [`docs/EXPORTS_AND_SIZE_GRADING.md`](docs/EXPORTS_AND_SIZE_GRADING.md).
 
-## Model a reference image
-
-Open **Image modeler** in the web app to segment a product reference locally, enter measured length and width anchors, and download an editable silhouette shell as GLB or OpenSCAD with its dependency graph and build notes. For reproducible command-line builds and the equation gates, see [`docs/IMAGE_TO_PRODUCT.md`](docs/IMAGE_TO_PRODUCT.md).
-
-The checked-in [reference GLB](examples/reference-build/wal-k-reference-build.glb) and [layered design script](examples/reference-build/wal-k-reference-build.scad) are generated from a single oblique shoe image. The source photo is not included. The mesh is an editable concept shell; it is not validated for fit, materials, manufacturing tolerances, or wear.
-
-## Four starting families
+## Four style variants
 
 | Family | Profile | Closure | Study render |
 |---|---|---|---|
-| P1 | Low | Lace | ![Unbranded P1 low lace concept render](assets/product/p1-low-lace.jpg) |
-| P2 | High | Lace | ![Unbranded P2 high lace concept render](assets/product/p2-high-lace.jpg) |
-| P3 | Low | Stretch bridge | ![Unbranded P3 low stretch concept render](assets/product/p3-low-stretch.jpg) |
-| P4 | High | Stretch bridge | ![Unbranded P4 high stretch concept render](assets/product/p4-high-stretch.jpg) |
+| Low Lace | Low | Lace | ![Low lace footwear concept render](assets/product/p1-low-lace.jpg) |
+| High Lace | High | Lace | ![High lace footwear concept render](assets/product/p2-high-lace.jpg) |
+| Low Stretch | Low | Stretch bridge | ![Low stretch footwear concept render](assets/product/p3-low-stretch.jpg) |
+| High Stretch | High | Stretch bridge | ![High stretch footwear concept render](assets/product/p4-high-stretch.jpg) |
 
-The studio also includes a separate unbranded heel detail and a lilac side render. All product studies are concept imagery, not validated footwear or manufacturing models.
+The studio also includes a separate heel detail. Product renders are concept imagery, not validated footwear or manufacturing models.
 
-## Research carried into the builder
+## Design research
 
 - **Form:** broad, rounded outsole; generous toe volume; continuous upper; modular collar and closure studies.
-- **Surface:** six perforation families (micro, gradient, hex, cellular, organic and lattice), with spacing controls for visual exploration.
+- **Surface:** the research library documents six perforation families (micro, gradient, hex, cellular, organic and lattice); these are not exposed as finished builder controls.
 - **Materials:** TPU, PA12, elastic resin, silicone and filled reinforcement are research candidates. Labels do not establish suitability.
 - **Validation:** plan flex cycling, compression, abrasion, bonding, moisture, thermal, slip, fit and skin-contact investigations before any wear claim.
 
