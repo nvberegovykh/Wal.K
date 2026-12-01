@@ -5,6 +5,14 @@ const $ = (s) => document.querySelector(s);
 const canvas = $('#shoe-canvas');
 const frame = $('#viewer-frame');
 const loading = $('#viewer-loading');
+const productImage = $('#product-image');
+const productSources = {
+  p1: 'assets/product/p1-low-lace.jpg',
+  p2: 'assets/product/p2-high-lace.jpg',
+  p3: 'assets/product/p3-low-stretch.jpg',
+  p4: 'assets/product/p4-high-stretch.jpg',
+  heel: 'assets/product/view-heel.jpg'
+};
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#f5f5f6');
 const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
@@ -107,10 +115,27 @@ function build(){
     }
   }
   shoe.position.set(0, 0, 0);
-  $('#model-code').textContent=p.toUpperCase()+' / '+(high?'HIGH':'LOW')+' '+(stretch?'STRETCH':'LACE');
+  $('#product-subtitle').textContent=`Wal.K · ${p.toUpperCase()} / ${high?'High':'Low'} ${stretch?'stretch':'lace'}`;
   $('#model-note').textContent=`${high?'Higher collar':'Low profile'} with ${stretch?'a flexible bridge closure':'conventional lace closure'}.`;
+  showProductView(p);
   applyExploded();
   updateUpperColor();
+}
+function showProductView(view){
+  const family = view === 'heel' ? $('#model-select').value : view;
+  const source = productSources[view] || productSources[family] || productSources.p1;
+  productImage.src = source;
+  productImage.alt = view === 'heel'
+    ? 'Wal.K footwear concept heel detail with three sculpted pods'
+    : `Wal.K ${family.toUpperCase()} footwear concept product render`;
+  $('#product-subtitle').textContent = view === 'heel'
+    ? `Wal.K · ${family.toUpperCase()} / Heel detail`
+    : `Wal.K · ${family.toUpperCase()} / ${family === 'p2' || family === 'p4' ? 'High' : 'Low'} ${family === 'p3' || family === 'p4' ? 'stretch' : 'lace'}`;
+  document.querySelectorAll('.gallery-thumb').forEach(button => {
+    const selected = button.dataset.gallery === view;
+    button.classList.toggle('selected', selected);
+    button.setAttribute('aria-pressed', String(selected));
+  });
 }
 function applyExploded(){
   shoe.children.forEach(o=>{
@@ -127,13 +152,7 @@ function updateUpperColor(){const c=$('.swatch.active')?.dataset.color||'#b99bea
 function resize(){const w=frame.clientWidth,h=frame.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 new ResizeObserver(resize).observe(frame);resize();
 function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);}animate();
-requestAnimationFrame(()=>requestAnimationFrame(()=>{resize();$('#model-select').dispatchEvent(new Event('change',{bubbles:true}));$('#save-state').innerHTML='<i></i> Local draft';loading.classList.add('hidden');}));
-function setView(v){activeView=v;document.querySelectorAll('.camera-button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));const views={side:[0,2.25,6.1],top:[0,7,.01],heel:[-5,2.1,-.1],sole:[0,-6.2,.01]};const dest=new THREE.Vector3(...views[v]);camera.position.copy(dest);controls.target.set(0,.43,0);controls.update();}
-document.querySelectorAll('.camera-button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
-$('#reset-view').addEventListener('click',()=>setView('side'));
-$('#zoom-in').addEventListener('click',()=>{camera.position.multiplyScalar(.87);controls.update();});
-$('#zoom-out').addEventListener('click',()=>{camera.position.multiplyScalar(1.14);controls.update();});
-$('#explode-toggle').addEventListener('click',e=>{exploded=!exploded;e.currentTarget.classList.toggle('selected',exploded);applyExploded();});
+requestAnimationFrame(()=>requestAnimationFrame(()=>{resize();$('#model-select').dispatchEvent(new Event('change',{bubbles:true}));$('#save-state').innerHTML='<i></i> Local draft';loading?.classList.add('hidden');}));
 $('#model-select').addEventListener('change',build);
 document.querySelectorAll('.swatch').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('#swatch-name').textContent=b.dataset.name;updateUpperColor();}));
 $('#width-select').addEventListener('change',build);
@@ -150,12 +169,17 @@ const materialCopy={
  'Glass / carbon filled':['Reinforcement candidate','Filled grades may be abrasive or brittle at thin edges.']};
 $('#material-select').addEventListener('change',e=>{const [t,c]=materialCopy[e.target.value];$('#material-title').textContent=t;$('#material-copy').textContent=c;});
 document.querySelectorAll('.step-button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.step-button').forEach(x=>x.classList.toggle('active',x===b));document.querySelector('#panel-'+b.dataset.section)?.scrollIntoView({behavior:'smooth',block:'start'});}));
-document.querySelectorAll('.gallery-thumb').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.gallery-thumb').forEach(x=>x.classList.toggle('selected',x===b));if(b.dataset.gallery==='heel')setView('heel');else if(b.dataset.gallery==='side')setView('side');else {$('#model-select').value=b.dataset.gallery==='high'?'p2':'p3';build();}}));
+document.querySelectorAll('.gallery-thumb').forEach(b=>b.addEventListener('click',()=>{
+  const view=b.dataset.gallery;
+  if(view!=='heel')$('#model-select').value=view;
+  build();
+  showProductView(view);
+}));
 $('#fullscreen').addEventListener('click',async()=>{if(!document.fullscreenElement)await frame.requestFullscreen?.();else await document.exitFullscreen?.();});
-function config(){return {product:'Wal.K modular footwear concept',model:$('#model-select').value,sizeEU:Number($('#size-select').value),width:$('#width-select').selectedOptions[0].text,upperColor:$('.swatch.active')?.dataset.name,perforation:$('#perforation-toggle').checked?{family:$('#pattern-select').value,spacingMm:Number($('#pitch-range').value)}:null,materialStudy:$('#material-select').value,generatedAt:new Date().toISOString(),notice:'Concept study only. Not fit-validated, manufacturing-ready or certified for wear.'};}
+function config(){return {product:'Wal.K modular footwear concept',model:$('#model-select').value,sizeEU:Number($('#size-select').value),width:$('#width-select').selectedOptions[0].text,perforation:$('#perforation-toggle').checked?{family:$('#pattern-select').value,spacingMm:Number($('#pitch-range').value)}:null,materialStudy:$('#material-select').value,generatedAt:new Date().toISOString(),notice:'Concept study only. Product renders are fixed reference images; fit and surface controls are recorded in this specification. Not manufacturing-ready or certified for wear.'};}
 function download(){const blob=new Blob([JSON.stringify(config(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`walk-${$('#model-select').value}-build-spec.json`;a.click();URL.revokeObjectURL(a.href);$('#toast-message').textContent='Build specification downloaded';$('#toast').show();setTimeout(()=>$('#toast').close(),1800);}
 $('#download-spec').addEventListener('click',download);$('#export-top').addEventListener('click',download);
-$('#more-actions').addEventListener('click',()=>{const txt='Wal.K Studio\nA research prototype for modular footwear form studies.\n\nChoose a family, inspect the 3D model, then export the configuration as JSON.';navigator.clipboard?.writeText(txt);$('#toast-message').textContent='Studio details copied';$('#toast').show();setTimeout(()=>$('#toast').close(),1600);});
+$('#more-actions').addEventListener('click',()=>{const txt='Wal.K Studio\nA research prototype for modular footwear form studies.\n\nChoose a product family, explore the render studies, then export the configuration as JSON.';navigator.clipboard?.writeText(txt);$('#toast-message').textContent='Studio details copied';$('#toast').show();setTimeout(()=>$('#toast').close(),1600);});
 document.querySelectorAll('input,select').forEach(el=>el.addEventListener('change',()=>{$('#save-state').innerHTML='<i></i> Draft updated';}));
 
 export {shoe,controls,camera};

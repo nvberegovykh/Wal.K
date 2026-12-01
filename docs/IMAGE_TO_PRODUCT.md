@@ -18,7 +18,7 @@ Supply measured length and maximum width anchors. The input image is read locall
 - `manufacturing-gates.md` — equations that passed and evidence still required;
 - `build-log.jsonl` — append-ordered worker and export events for this run.
 
-The GitHub Pages app has the same local-only image flow under **Image modeler**. It segments the reference in the browser, replaces the viewer geometry with the three derived layers, and exports GLB, OpenSCAD, and JSON without uploading the image.
+The GitHub Pages app has the same local-only image flow under **Image modeler**. It segments the reference in the browser and exports GLB, OpenSCAD, and JSON without uploading the image. The model is an intentionally rough silhouette shell; the studio's polished product view uses the checked-in product renders instead.
 
 ## Geometry model
 

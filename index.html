@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f7f7f8">
-  <meta name="description" content="Configure the Wal.K modular footwear concept in an interactive 3D studio.">
+  <meta name="description" content="Explore Wal.K footwear studies, configure a concept build, and export a traceable design specification.">
   <title>Wal.K Studio — Footwear Configurator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,31 +41,22 @@
         <div class="rail-bottom"><span class="rail-mark">W</span><span>Research<br>prototype</span></div>
       </aside>
 
-      <section class="viewer-column" aria-label="Interactive 3D footwear viewer">
+      <section class="viewer-column" aria-label="Wal.K product studio">
         <div class="viewer-heading">
-          <div><h1>Wal.K Studio</h1><p>Shape a modular footwear concept.</p></div>
+          <div><h1>Product preview</h1><p id="product-subtitle">Wal.K · P1 / Low lace</p></div>
           <button class="icon-button fullscreen-button" id="fullscreen" type="button" aria-label="Toggle full screen" title="Full screen">⛶</button>
         </div>
         <div class="viewer-frame" id="viewer-frame">
-          <canvas id="shoe-canvas" aria-label="Interactive 3D shoe model. Drag to rotate and scroll to zoom."></canvas>
-          <div class="viewer-loading" id="viewer-loading"><span class="loader"></span><span>Preparing 3D studio…</span></div>
-          <div class="viewer-topline"><span class="model-code" id="model-code">P1 / LOW LACE</span><span class="live-indicator"><i></i> Live model</span></div>
-          <div class="viewer-tools"><button id="explode-toggle" class="view-tool" type="button"><span>◇</span> Explode</button><button id="reset-view" class="view-tool" type="button"><span>↺</span> Reset view</button></div>
-          <div class="camera-bar" role="group" aria-label="Camera views">
-            <button class="camera-button active" data-view="side" type="button">Side</button>
-            <button class="camera-button" data-view="top" type="button">Top</button>
-            <button class="camera-button" data-view="heel" type="button">Heel</button>
-            <button class="camera-button" data-view="sole" type="button">Sole</button>
+          <div class="product-stage" id="product-stage">
+            <img id="product-image" src="assets/product/p1-low-lace.jpg" alt="Wal.K P1 low lace footwear concept, side profile">
+            <canvas id="shoe-canvas" aria-hidden="true"></canvas>
           </div>
-          <div class="zoom-tools"><button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button></div>
-          <div class="viewer-note">Drag to rotate <span>·</span> Scroll to zoom</div>
         </div>
         <div class="gallery-strip" aria-label="Product render views">
-          <button class="gallery-thumb selected" data-gallery="side" type="button"><img src="assets/product/p1-low-lace.jpg" alt="Side view of the tagless lilac low lace model"><span>Side profile</span></button>
-          <button class="gallery-thumb" data-gallery="heel" type="button"><img src="assets/product/view-heel.jpg" alt="Heel view showing the three-part ornament"><span>Heel detail</span></button>
-          <button class="gallery-thumb" data-gallery="high" type="button"><img src="assets/product/p2-high-lace.jpg" alt="High collar lace model"><span>High collar</span></button>
-          <button class="gallery-thumb" data-gallery="stretch" type="button"><img src="assets/product/p3-low-stretch.jpg" alt="Low stretch bridge model"><span>Stretch bridge</span></button>
-          <div class="gallery-caption"><span>PRODUCT STUDIES</span><b>Unbranded by design.</b></div>
+          <button class="gallery-thumb selected" data-gallery="p1" type="button" aria-pressed="true"><img src="assets/product/p1-low-lace.jpg" alt="Wal.K P1 low lace product view"><span>Side profile</span></button>
+          <button class="gallery-thumb" data-gallery="heel" type="button" aria-pressed="false"><img src="assets/product/view-heel.jpg" alt="Close view of the three pod heel detail"><span>Heel detail</span></button>
+          <button class="gallery-thumb" data-gallery="p2" type="button" aria-pressed="false"><img src="assets/product/p2-high-lace.jpg" alt="Wal.K P2 high lace product view"><span>High collar</span></button>
+          <button class="gallery-thumb" data-gallery="p3" type="button" aria-pressed="false"><img src="assets/product/p3-low-stretch.jpg" alt="Wal.K P3 low stretch product view"><span>Stretch bridge</span></button>
         </div>
       </section>
 
@@ -82,14 +73,6 @@
               <option value="p4">P4 · High stretch</option>
             </select>
             <p class="field-note" id="model-note">Low profile with conventional lace closure.</p>
-            <label class="field-label palette-label">Upper color</label>
-            <div class="swatch-row" role="group" aria-label="Upper color">
-              <button class="swatch active" type="button" data-color="#b99bea" data-name="Lilac" aria-label="Lilac" title="Lilac"><i></i></button>
-              <button class="swatch" type="button" data-color="#e4e3e8" data-name="Chalk" aria-label="Chalk" title="Chalk"><i></i></button>
-              <button class="swatch" type="button" data-color="#4e4a58" data-name="Graphite" aria-label="Graphite" title="Graphite"><i></i></button>
-              <button class="swatch" type="button" data-color="#d98188" data-name="Clay" aria-label="Clay" title="Clay"><i></i></button>
-              <span class="swatch-name" id="swatch-name">Lilac</span>
-            </div>
           </section>
 
           <section class="control-section" id="panel-fit" data-panel="fit">
@@ -101,11 +84,11 @@
 
           <section class="control-section" id="panel-surface" data-panel="surface">
             <div class="section-title"><h3>Surface</h3><span class="section-count">03 / 04</span></div>
-            <div class="toggle-row"><div><label for="perforation-toggle">Perforation study</label><small>Visual preview on the upper</small></div><label class="switch"><input id="perforation-toggle" type="checkbox" checked><span></span></label></div>
+            <div class="toggle-row"><div><label for="perforation-toggle">Perforation study</label><small>Saved to the build spec only</small></div><label class="switch"><input id="perforation-toggle" type="checkbox" checked><span></span></label></div>
             <label class="field-label" for="pattern-select">Pattern family</label>
             <select class="select-control" id="pattern-select"><option value="A1">A1 · Micro</option><option value="A2" selected>A2 · Gradient</option><option value="A3">A3 · Hex</option><option value="B1">B1 · Cellular</option><option value="B2">B2 · Organic</option><option value="B3">B3 · Lattice</option></select>
             <div class="range-label"><label for="pitch-range">Pattern spacing</label><output id="pitch-readout" for="pitch-range">16 mm</output></div><input class="range-control" id="pitch-range" type="range" min="8" max="28" value="16">
-            <p class="field-note">Pattern visuals are not validated for structural use.</p>
+            <p class="field-note">Saved to the build spec; not rendered in these product studies.</p>
           </section>
 
           <section class="control-section" id="panel-materials" data-panel="materials">
@@ -123,7 +106,7 @@
     <section id="research" class="research-band">
       <div class="research-intro"><p class="panel-kicker">DESIGN RESEARCH</p><h2>Form first. Evidence next.</h2><p>Wal.K combines a broad, rounded sole, a flowing modular upper and the three-part heel ornament. These views are concept studies; the CAD and material choices remain under evaluation.</p></div>
       <div class="research-facts"><div><span>01</span><b>Four starting families</b><p>Lace and stretch closures, each in low and high collar forms.</p></div><div><span>02</span><b>Six surface families</b><p>Micro, gradient, hex, cellular, organic and lattice studies.</p></div><div><span>03</span><b>Research-led materials</b><p>TPU, PA12, resin, silicone and filled reinforcement candidates.</p></div></div>
-      <div class="research-gallery"><figure><img src="assets/product/p4-high-stretch.jpg" alt="Tagless high collar stretch model, side view"><figcaption><span>01 / SILHOUETTE</span><b>High stretch</b></figcaption></figure><figure><img src="assets/product/p2-high-lace.jpg" alt="Tagless high collar lace model, side view"><figcaption><span>02 / CLOSURE</span><b>Lace system</b></figcaption></figure><figure><img src="assets/product/view-heel.jpg" alt="Tagless heel three-quarter detail"><figcaption><span>03 / DETAIL</span><b>Three-part heel form</b></figcaption></figure></div>
+      <div class="research-gallery"><figure><img src="assets/product/p4-high-stretch.jpg" alt="Wal.K high collar stretch model, side view"><figcaption><b>High stretch</b></figcaption></figure><figure><img src="assets/product/p2-high-lace.jpg" alt="Wal.K high collar lace model, side view"><figcaption><b>Lace system</b></figcaption></figure><figure><img src="assets/product/view-heel.jpg" alt="Wal.K heel three-quarter detail"><figcaption><b>Three-part heel form</b></figcaption></figure></div>
       <p class="research-caveat">Fit, traction, fatigue, impact, moisture, skin contact, chemical safety and manufacturability have not been validated. Material labels alone do not establish wearability or safety.</p>
     </section>
 
@@ -131,7 +114,7 @@
       <div class="modeler-intro">
         <p class="panel-kicker">IMAGE → PRODUCT FIELD</p>
         <h2>Build a traceable concept from a reference.</h2>
-        <p>Drop in a product image, add two real scale anchors, then inspect the image-derived layer stack in the 3D viewer. Image processing stays in your browser.</p>
+        <p>Drop in a product image and add two measured scale anchors. The local workflow generates an editable silhouette shell and a traceable export package; the source image stays in your browser.</p>
       </div>
       <div class="modeler-grid">
         <div class="modeler-input-card">
@@ -161,19 +144,19 @@
       <div class="collection-heading-row"><div><p class="panel-kicker">LIBER / FULL STOP</p><h2 id="collection-title">One collection. Four open studies.</h2></div><a href="https://github.com/nvberegovykh/Liber-Full-Stop" target="_blank" rel="noopener noreferrer">Collection notes <span>↗</span></a></div>
       <div class="collection-grid">
         <a class="collection-card current" href="#studio" aria-current="page">
-          <div class="collection-image"><img src="assets/product/p1-low-lace.jpg" alt="Wal.K modular footwear concept" loading="lazy"><span>02 / FOOTWEAR</span></div>
+          <div class="collection-image"><img src="assets/product/p1-low-lace.jpg" alt="Wal.K modular footwear concept" loading="lazy"></div>
           <div class="collection-copy"><span class="collection-index">01</span><div><h3>Wal.K</h3><p>Modular footwear · product studio</p></div><b aria-hidden="true">↗</b></div>
         </a>
         <a class="collection-card" href="https://nvberegovykh.github.io/walp-creative-console/" target="_blank" rel="noopener noreferrer">
-          <div class="collection-image"><img src="https://raw.githubusercontent.com/nvberegovykh/walp-creative-console/main/walp-console-cutout.png" alt="Wal.P creative control console concept" loading="lazy"><span>03 / CONTROL</span></div>
+          <div class="collection-image"><img src="https://raw.githubusercontent.com/nvberegovykh/walp-creative-console/main/walp-console-cutout.png" alt="Wal.P creative control console concept" loading="lazy"></div>
           <div class="collection-copy"><span class="collection-index">02</span><div><h3>Wal.P</h3><p>Creative control console for 3D and BIM</p></div><b aria-hidden="true">↗</b></div>
         </a>
         <a class="collection-card" href="https://nvberegovykh.github.io/Liber-Full-Stop/" target="_blank" rel="noopener noreferrer">
-          <div class="collection-image"><img src="https://raw.githubusercontent.com/nvberegovykh/Liber-Full-Stop/main/assets/wal-s-hero.png" alt="Wal.S gyroid sportswear set concept" loading="lazy"><span>01 / APPAREL</span></div>
+          <div class="collection-image"><img src="https://raw.githubusercontent.com/nvberegovykh/Liber-Full-Stop/main/assets/wal-s-hero.png" alt="Wal.S gyroid sportswear set concept" loading="lazy"></div>
           <div class="collection-copy"><span class="collection-index">03</span><div><h3>Wal.S</h3><p>Gyroid sport set · apparel concept</p></div><b aria-hidden="true">↗</b></div>
         </a>
         <a class="collection-card" href="https://nvberegovykh.github.io/form-field-chair/" target="_blank" rel="noopener noreferrer">
-          <div class="collection-image"><img src="https://raw.githubusercontent.com/nvberegovykh/form-field-chair/main/assets/chair-concept-v02.jpg" alt="Form / Field chair concept render" loading="lazy"><span>04 / FURNITURE</span></div>
+          <div class="collection-image"><img src="https://raw.githubusercontent.com/nvberegovykh/form-field-chair/main/assets/chair-concept-v02.jpg" alt="Form / Field chair concept render" loading="lazy"></div>
           <div class="collection-copy"><span class="collection-index">04</span><div><h3>Form / Field</h3><p>Body-aware furniture research concept</p></div><b aria-hidden="true">↗</b></div>
         </a>
       </div>

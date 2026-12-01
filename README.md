@@ -15,13 +15,13 @@ Wal.K is an open exploration of rounded, modular footwear forms. The project pai
 
 ## Studio configurator
 
-The Pages app opens directly into the builder. Rotate the live 3D concept, switch side/top/heel/sole camera views, inspect four collar and closure families, adjust fit references, colors and perforation studies, then download the selected configuration as JSON.
+The Pages app opens directly into the product studio. Inspect the high-resolution P1–P4 product studies and heel detail, choose a family, set fit and surface references, and export the selected configuration as JSON. The main preview uses the authored product renders; it does not present the coarse procedural mesh as finished footwear.
 
 The browser viewer is a visual concept model. JSON export records configuration choices; it is not a manufacturing file. For the parametric OpenSCAD study, see [`cad/walk_base.scad`](cad/walk_base.scad). The desktop starter can export an STL concept shell when OpenSCAD is installed.
 
 ## Model a reference image
 
-Open **Image modeler** in the web app to segment a product reference locally, enter measured length and width anchors, inspect the resulting outsole / midsole / upper in the 3D viewer, and download GLB, OpenSCAD, and a dependency graph. For reproducible command-line builds and the equation gates, see [`docs/IMAGE_TO_PRODUCT.md`](docs/IMAGE_TO_PRODUCT.md).
+Open **Image modeler** in the web app to segment a product reference locally, enter measured length and width anchors, and download an editable silhouette shell as GLB or OpenSCAD with its dependency graph and build notes. For reproducible command-line builds and the equation gates, see [`docs/IMAGE_TO_PRODUCT.md`](docs/IMAGE_TO_PRODUCT.md).
 
 The checked-in [reference GLB](examples/reference-build/wal-k-reference-build.glb) and [layered design script](examples/reference-build/wal-k-reference-build.scad) are generated from a single oblique shoe image. The source photo is not included. The mesh is an editable concept shell; it is not validated for fit, materials, manufacturing tolerances, or wear.
 
